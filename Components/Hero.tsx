@@ -44,7 +44,7 @@ const Hero = () => {
 
           <div className="mt-[2.5rem] flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <a
-              href="https://drive.google.com/file/d/1R0b0aiudlF4yoZr6JGIrX5TrhBMX8I5U/view?usp=sharing"
+              href="https://drive.google.com/file/d/1rmMuR1jzxELz-qySxOz3ERC97AqWVNEm/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
             >
