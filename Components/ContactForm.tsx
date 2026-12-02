@@ -30,6 +30,7 @@ export default function ContactForm() {
     email: string;
     subject: string;
     message: string;
+    website?: string;
   }): FormErrors => {
     const errs: FormErrors = {};
     if (!data.name || data.name.trim().length < 2) {
@@ -68,6 +69,8 @@ export default function ContactForm() {
       subject: (form.elements.namedItem("subject") as HTMLInputElement).value,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement)
         .value,
+      // Honeypot: real visitors never see or fill this field.
+      website: (form.elements.namedItem("website") as HTMLInputElement).value,
     };
 
     const validationErrors = validate(formData);
@@ -115,6 +118,8 @@ export default function ContactForm() {
       {/* Toast notification */}
       {toast && (
         <div
+          role={toast.type === "error" ? "alert" : "status"}
+          aria-live="polite"
           className={`toast ${
             toast.type === "success" ? "toast-success" : "toast-error"
           }`}
@@ -130,6 +135,8 @@ export default function ContactForm() {
               <p className="text-[13px] opacity-90 mt-1">{toast.message}</p>
             </div>
             <button
+              type="button"
+              aria-label="Dismiss notification"
               onClick={() => setToast(null)}
               className="ml-4 opacity-70 hover:opacity-100 text-[18px] leading-none"
             >
@@ -140,6 +147,10 @@ export default function ContactForm() {
       )}
 
       <form onSubmit={handleSubmit} noValidate>
+        <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+          <label htmlFor="contact-website">Website</label>
+          <input type="text" name="website" id="contact-website" tabIndex={-1} autoComplete="off" />
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Name */}
           <div>
@@ -153,6 +164,8 @@ export default function ContactForm() {
               placeholder={String(t("contact.namePlaceholder"))}
               className={`form-input ${errors.name ? "!border-red-500" : ""}`}
               autoComplete="name"
+              maxLength={100}
+              aria-invalid={!!errors.name}
             />
             {errors.name && (
               <p className="text-red-500 text-[12px] mt-1">{errors.name}</p>
@@ -171,6 +184,8 @@ export default function ContactForm() {
               placeholder={String(t("contact.emailPlaceholder"))}
               className={`form-input ${errors.email ? "!border-red-500" : ""}`}
               autoComplete="email"
+              maxLength={200}
+              aria-invalid={!!errors.email}
             />
             {errors.email && (
               <p className="text-red-500 text-[12px] mt-1">{errors.email}</p>
@@ -190,6 +205,8 @@ export default function ContactForm() {
             placeholder={String(t("contact.subjectPlaceholder"))}
             className={`form-input ${errors.subject ? "!border-red-500" : ""}`}
             autoComplete="off"
+            maxLength={200}
+            aria-invalid={!!errors.subject}
           />
           {errors.subject && (
             <p className="text-red-500 text-[12px] mt-1">{errors.subject}</p>
@@ -206,6 +223,8 @@ export default function ContactForm() {
             name="message"
             id="contact-message"
             placeholder={String(t("contact.messagePlaceholder"))}
+            maxLength={5000}
+            aria-invalid={!!errors.message}
             className={`form-input resize-none ${
               errors.message ? "!border-red-500" : ""
             }`}

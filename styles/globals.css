@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -106,7 +104,7 @@ a, button, [role="button"], .cursor-pointer, input, textarea, select {
   .heading {
     @apply text-center text-[28px] sm:text-[33px] md:text-[45px] font-bold uppercase;
     color: var(--text-primary);
-    font-family: 'Inter', 'Poppins', sans-serif;
+    font-family: var(--font-inter), 'Inter', sans-serif;
   }
 
   /* Glass card */
@@ -267,4 +265,102 @@ a, button, [role="button"], .cursor-pointer, input, textarea, select {
 
 .light .react-multiple-carousel__arrow:hover {
   background: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* ==========================================
+   Shared interactive styles (replace inline JS hover handlers;
+   these also respond to keyboard focus)
+   ========================================== */
+@layer components {
+  /* Round/rounded social icon button */
+  .icon-btn {
+    @apply inline-flex items-center justify-center transition-all duration-300 hover:scale-110 focus-visible:scale-110;
+    background: rgba(85, 230, 165, 0.1);
+    color: var(--text-primary);
+  }
+  .icon-btn:hover,
+  .icon-btn:focus-visible {
+    background: var(--accent-green);
+    color: #000;
+  }
+
+  /* Subtle footer variant */
+  .icon-btn-subtle {
+    @apply inline-flex items-center justify-center transition-all duration-300 hover:scale-110;
+    background: rgba(85, 230, 165, 0.08);
+    color: var(--text-muted);
+  }
+  .icon-btn-subtle:hover,
+  .icon-btn-subtle:focus-visible {
+    background: rgba(85, 230, 165, 0.15);
+    color: var(--accent-green);
+  }
+
+  /* Outline pill that fills on hover (language switch, project link) */
+  .btn-ghost {
+    @apply transition-all duration-300;
+    background: rgba(85, 230, 165, 0.12);
+    color: var(--accent-green);
+    border: 1px solid rgba(85, 230, 165, 0.2);
+  }
+  .btn-ghost:hover,
+  .btn-ghost:focus-visible {
+    background: var(--accent-green);
+    color: #000;
+  }
+
+  .link-accent {
+    color: var(--text-primary);
+    transition: color 0.2s ease;
+  }
+  .link-accent:hover,
+  .link-accent:focus-visible {
+    color: var(--accent-green);
+  }
+
+  /* The logo has white "Gdac" text: show it as-is on dark backgrounds.
+     In light mode invert it, then rotate the hue back so the brand colours stay right. */
+  .brand-logo {
+    transition: filter 0.3s ease;
+  }
+  .light .brand-logo {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Skip link for keyboard / screen-reader users */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100000001;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent-green);
+  color: #000;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

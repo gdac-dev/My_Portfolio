@@ -12,15 +12,15 @@ import Testimonial from "@/Components/Testimonial";
 import BacToTopButton from "@/Components/BacToTopButton";
 import WhatsAppButton from "@/Components/WhatsAppButton";
 import ClickEffect from "@/Components/ClickEffect";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import Head from "next/head";
 
 const HomePage = () => {
   const [nav, setNav] = useState(false);
-  const openNav = () => setNav(true);
-  const closeNav = () => setNav(false);
+  const openNav = useCallback(() => setNav(true), []);
+  const closeNav = useCallback(() => setNav(false), []);
 
   useEffect(() => {
     AOS.init({
@@ -48,36 +48,41 @@ const HomePage = () => {
         <title>GDACTECH — Arsene Demenou | Fullstack Developer & Odoo Specialist</title>
       </Head>
 
+      <a href="#main" className="skip-link">Skip to content</a>
       <div className="overflow-x-hidden">
         {/* Navigation */}
         <MobileNav nav={nav} closeNav={closeNav} />
         <Nav openNav={openNav} />
 
-        {/* Hero */}
-        <Hero />
+        <main id="main">
+          {/* Hero */}
+          <Hero />
+
+          <div className="relative z-[30]">
+            {/* About */}
+            <About />
+
+            {/* Services */}
+            <Services />
+
+            {/* Professional Experience */}
+            <Skills />
+
+            {/* Technical Skills */}
+            <TechnicalSkills />
+
+            {/* Projects */}
+            <Projects />
+
+            {/* Testimonials */}
+            <Testimonial />
+
+            {/* Contact */}
+            <Contact />
+          </div>
+        </main>
 
         <div className="relative z-[30]">
-          {/* About */}
-          <About />
-
-          {/* Services */}
-          <Services />
-
-          {/* Professional Experience */}
-          <Skills />
-
-          {/* Technical Skills */}
-          <TechnicalSkills />
-
-          {/* Projects */}
-          <Projects />
-
-          {/* Testimonials */}
-          <Testimonial />
-
-          {/* Contact */}
-          <Contact />
-
           {/* Footer */}
           <Footer />
         </div>

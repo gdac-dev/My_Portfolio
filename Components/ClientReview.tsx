@@ -20,7 +20,7 @@ const ClientReview = ({ name, role, image, quote, rating }: Props) => {
       >
         <Image
           src={image}
-          alt={name}
+          alt={`${name} — ${role}`}
           width={80}
           height={80}
           className="object-cover w-full h-full"

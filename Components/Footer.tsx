@@ -22,8 +22,10 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Brand */}
           <div className="text-center md:text-left">
-            <div
-              className="cursor-pointer mb-2 flex justify-center md:justify-start"
+            <button
+              type="button"
+              aria-label="Back to top"
+              className="mb-2 flex justify-center md:justify-start w-full"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             >
               <Image
@@ -31,9 +33,10 @@ const Footer = () => {
                 alt="GDAC Tech Logo"
                 width={165}
                 height={50}
-                className="object-contain dark:invert-0 invert transition-all duration-300"
+                style={{ height: "auto" }}
+                className="brand-logo object-contain"
               />
-            </div>
+            </button>
             <p className="text-[13px]" style={{ color: "var(--text-muted)" }}>
               {String(t("footer.builtWith"))}
             </p>
@@ -48,19 +51,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className="p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
-                style={{
-                  background: "rgba(85, 230, 165, 0.08)",
-                  color: "var(--text-muted)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "var(--accent-green)";
-                  e.currentTarget.style.background = "rgba(85, 230, 165, 0.15)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "var(--text-muted)";
-                  e.currentTarget.style.background = "rgba(85, 230, 165, 0.08)";
-                }}
+                className="icon-btn-subtle p-2.5 rounded-lg"
               >
                 {social.icon}
               </a>

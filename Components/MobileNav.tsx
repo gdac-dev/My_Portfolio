@@ -1,6 +1,7 @@
 import { XMarkIcon } from "@heroicons/react/20/solid";
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { NAV_LABEL_KEYS, NAV_SECTIONS, scrollToSection } from "./Nav";
 
 interface Props {
   nav: boolean;
@@ -9,49 +10,67 @@ interface Props {
 
 const MobileNav = ({ nav, closeNav }: Props) => {
   const { t } = useLanguage();
-  const navAnimation = nav ? "translate-x-0" : "translate-x-[-100%]";
+  const closeRef = useRef<HTMLButtonElement>(null);
 
-  const scrollTo = (id: string) => {
+  // Lock page scroll, focus the close button, and close on Escape while open.
+  useEffect(() => {
+    if (!nav) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    // Defer until the panel has become visible, otherwise focus() is ignored.
+    const focusTimer = setTimeout(() => closeRef.current?.focus(), 50);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeNav();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      clearTimeout(focusTimer);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [nav, closeNav]);
+
+  const go = (id: string) => {
     closeNav();
-    setTimeout(() => {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }, 300);
+    setTimeout(() => scrollToSection(id), 300);
   };
 
   return (
     <div
-      className={`fixed ${navAnimation} transform transition-all duration-300 top-0 left-0 right-0 bottom-0 z-[1000000]`}
+      id="mobile-nav"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu"
+      aria-hidden={!nav}
+      className={`fixed inset-0 z-[1000000] transform transition-all duration-300 ${
+        nav ? "translate-x-0 visible" : "translate-x-[-100%] invisible"
+      }`}
       style={{ background: "var(--bg-primary)" }}
     >
-      <div className="w-[100vw] h-[100vh] flex flex-col items-center justify-center gap-2">
-        <div className="nav-link-mobile" onClick={() => scrollTo("hero")}>
-          {t("nav.home")}
-        </div>
-        <div className="nav-link-mobile" onClick={() => scrollTo("about")}>
-          {t("nav.about")}
-        </div>
-        <div className="nav-link-mobile" onClick={() => scrollTo("services")}>
-          {t("nav.services")}
-        </div>
-        <div className="nav-link-mobile" onClick={() => scrollTo("experience")}>
-          {t("nav.experience")}
-        </div>
-        <div className="nav-link-mobile" onClick={() => scrollTo("projects")}>
-          {t("nav.projects")}
-        </div>
-        <div className="nav-link-mobile" onClick={() => scrollTo("contact")}>
-          {t("nav.contact")}
-        </div>
-      </div>
+      <nav aria-label="Mobile" className="w-full h-full flex flex-col items-center justify-center gap-2">
+        {NAV_SECTIONS.map((id) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            className="nav-link-mobile"
+            onClick={(e) => {
+              e.preventDefault();
+              go(id);
+            }}
+          >
+            {t(NAV_LABEL_KEYS[id])}
+          </a>
+        ))}
+      </nav>
 
-      <div
+      <button
+        ref={closeRef}
+        type="button"
         onClick={closeNav}
-        className="absolute z-[100000000] cursor-pointer top-[2rem] right-[2rem] w-[2rem] h-[2rem]"
+        aria-label="Close menu"
+        className="absolute top-[2rem] right-[2rem] w-[2rem] h-[2rem]"
         style={{ color: "var(--accent-yellow)" }}
       >
         <XMarkIcon />
-      </div>
+      </button>
     </div>
   );
 };

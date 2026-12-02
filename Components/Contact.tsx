@@ -78,14 +78,7 @@ const Contact = () => {
                 {info.href ? (
                   <a
                     href={info.href}
-                    className="text-[15px] font-medium transition-colors duration-200"
-                    style={{ color: "var(--text-primary)" }}
-                    onMouseEnter={(e) =>
-                      (e.currentTarget.style.color = "var(--accent-green)")
-                    }
-                    onMouseLeave={(e) =>
-                      (e.currentTarget.style.color = "var(--text-primary)")
-                    }
+                    className="link-accent text-[15px] font-medium"
                   >
                     {info.value}
                   </a>
@@ -111,20 +104,7 @@ const Contact = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="p-3 rounded-xl transition-all duration-300 hover:scale-110"
-                  style={{
-                    background: "rgba(85, 230, 165, 0.1)",
-                    color: "var(--text-primary)",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "var(--accent-green)";
-                    e.currentTarget.style.color = "#000";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background =
-                      "rgba(85, 230, 165, 0.1)";
-                    e.currentTarget.style.color = "var(--text-primary)";
-                  }}
+                  className="icon-btn p-3 rounded-xl"
                 >
                   {social.icon}
                 </a>

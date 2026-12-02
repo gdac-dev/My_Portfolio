@@ -24,15 +24,22 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
   const [locale, setLocaleState] = useState<Locale>('fr');
 
   useEffect(() => {
-    const saved = localStorage.getItem('portfolio-lang') as Locale | null;
-    if (saved && (saved === 'en' || saved === 'fr')) {
-      setLocaleState(saved);
-    }
+    try {
+      const saved = localStorage.getItem('portfolio-lang');
+      if (saved === 'en' || saved === 'fr') setLocaleState(saved);
+    } catch {}
   }, []);
+
+  // Keep <html lang> in sync for screen readers, translation tools and SEO.
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
-    localStorage.setItem('portfolio-lang', newLocale);
+    try {
+      localStorage.setItem('portfolio-lang', newLocale);
+    } catch {}
   };
 
   const t = useCallback(

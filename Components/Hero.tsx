@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
 import React from "react";
 import Particle from "./Particle";
 import TextEffect from "./TextEffect";
@@ -19,7 +18,7 @@ const Hero = () => {
   return (
     <div
       id="hero"
-      className="min-h-[100vh] bg-[url('/images/banner.jpg')] bg-cover bg-center bg-fixed relative"
+      className="min-h-[100vh] bg-[url('/images/banner.jpg')] bg-cover bg-center lg:bg-fixed relative"
     >
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/60 z-[1]" />
@@ -47,14 +46,14 @@ const Hero = () => {
               href="https://drive.google.com/file/d/1rmMuR1jzxELz-qySxOz3ERC97AqWVNEm/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
+              className="btn-primary"
             >
-              <button className="btn-primary">
-                <span>{t("hero.downloadCv")}</span>
-                <ArrowDownTrayIcon className="w-5 h-5 text-black" />
-              </button>
+              <span>{t("hero.downloadCv")}</span>
+              <ArrowDownTrayIcon className="w-5 h-5 text-black" />
             </a>
 
             <button
+              type="button"
               onClick={scrollToProjects}
               className="btn-secondary text-white border-white hover:bg-white hover:text-black"
               style={{ borderColor: "rgba(255,255,255,0.4)", color: "#fff" }}
@@ -77,6 +76,7 @@ const Hero = () => {
                 src="/images/Arsene.jpg"
                 alt="Arsene Demenou — Fullstack Developer"
                 fill
+                sizes="450px"
                 className="object-cover"
                 priority
               />
