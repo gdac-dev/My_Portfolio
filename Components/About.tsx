@@ -49,10 +49,9 @@ const About = () => {
               href="https://www.linkedin.com/in/arsene-demenou/"
               target="_blank"
               rel="noopener noreferrer"
+              className="btn-primary"
             >
-              <button className="btn-primary">
-                <span>{t("about.viewProfile")}</span>
-              </button>
+              <span>{t("about.viewProfile")}</span>
             </a>
 
             <div className="flex items-center gap-4">
@@ -61,19 +60,7 @@ const About = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Profile"
-                className="p-3 rounded-full transition-all duration-300 hover:scale-110"
-                style={{
-                  background: "rgba(85, 230, 165, 0.1)",
-                  color: "var(--text-primary)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "var(--accent-green)";
-                  e.currentTarget.style.color = "#000";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "rgba(85, 230, 165, 0.1)";
-                  e.currentTarget.style.color = "var(--text-primary)";
-                }}
+                className="icon-btn p-3 rounded-full"
               >
                 <FaGithub className="w-6 h-6" />
               </a>
@@ -83,19 +70,7 @@ const About = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Twitter / X Profile"
-                className="p-3 rounded-full transition-all duration-300 hover:scale-110"
-                style={{
-                  background: "rgba(85, 230, 165, 0.1)",
-                  color: "var(--text-primary)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "var(--accent-green)";
-                  e.currentTarget.style.color = "#000";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "rgba(85, 230, 165, 0.1)";
-                  e.currentTarget.style.color = "var(--text-primary)";
-                }}
+                className="icon-btn p-3 rounded-full"
               >
                 <FaXTwitter className="w-6 h-6" />
               </a>
@@ -105,19 +80,7 @@ const About = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"
-                className="p-3 rounded-full transition-all duration-300 hover:scale-110"
-                style={{
-                  background: "rgba(85, 230, 165, 0.1)",
-                  color: "var(--text-primary)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "var(--accent-green)";
-                  e.currentTarget.style.color = "#000";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "rgba(85, 230, 165, 0.1)";
-                  e.currentTarget.style.color = "var(--text-primary)";
-                }}
+                className="icon-btn p-3 rounded-full"
               >
                 <FaLinkedin className="w-6 h-6" />
               </a>
@@ -133,8 +96,9 @@ const About = () => {
           <ParallaxItem speed={8} className="relative z-[11] w-[100%] h-[100%] rounded-2xl overflow-hidden shadow-2xl">
             <Image
               src="/images/Me_Work.png"
-              alt="Arsene In Office"
+              alt="Arsene Demenou at work"
               fill
+              sizes="(max-width: 640px) 320px, 450px"
               style={{ objectFit: "cover" }}
               className="w-[100%] h-[100%]"
             />

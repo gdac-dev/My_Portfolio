@@ -15,7 +15,7 @@ export const testimonials: Testimonial[] = [
     role: 'Restaurant & Bar, Douala',
     quote: {
       en: "The website has transformed our customer experience: more reservations, a menu that's always available, and a more professional image, exactly what we needed to help Foyer Foka gain recognition beyond Bonanjo.",
-      fr: "Le site a changé notre relation client : plus de réservations, un menu toujours accessible, et une image plus professionnelle, exactement ce qu'il fallait pour faire rayonnement le Foyer Foka au-delà de Bonanjo."
+      fr: "Le site a changé notre relation client : plus de réservations, un menu toujours accessible, et une image plus professionnelle, exactement ce qu'il fallait pour faire rayonner le Foyer Foka au-delà de Bonanjo."
     },
     avatar: '/images/foyer_foka.jpg',
     rating: 5

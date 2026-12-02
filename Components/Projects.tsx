@@ -3,7 +3,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { HiArrowTopRightOnSquare, HiLockClosed, HiCalendar } from "react-icons/hi2";
 
 const Projects = () => {
-  const { t, locale } = useLanguage();
+  const { t } = useLanguage();
   const items = t("projects.items") as Array<{
     title: string;
     dateRange: string;
@@ -74,20 +74,7 @@ const Projects = () => {
                       href={item.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[14px] font-semibold transition-all duration-300 hover:translate-x-1"
-                      style={{
-                        background: "rgba(85, 230, 165, 0.12)",
-                        color: "var(--accent-green)",
-                        border: "1px solid rgba(85, 230, 165, 0.2)",
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.background = "var(--accent-green)";
-                        e.currentTarget.style.color = "#000";
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.background = "rgba(85, 230, 165, 0.12)";
-                        e.currentTarget.style.color = "var(--accent-green)";
-                      }}
+                      className="btn-ghost inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-[14px] font-semibold hover:translate-x-1"
                     >
                       <span>{t("projects.viewProject")}</span>
                       <HiArrowTopRightOnSquare className="w-4 h-4" />

@@ -10,8 +10,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        primary: ["Poppins", "sans-serif"],
-        heading: ["Inter", "Poppins", "sans-serif"],
+        primary: ["var(--font-poppins)", "Poppins", "sans-serif"],
+        heading: ["var(--font-inter)", "Inter", "sans-serif"],
       },
       colors: {
         brand: {
