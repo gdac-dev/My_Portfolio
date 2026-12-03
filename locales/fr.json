@@ -82,17 +82,54 @@
     "privateProject": "Privé / Client",
     "items": [
       {
-        "title": "Application Web E-commerce pour la Commercialisation du Cacao",
-        "dateRange": "01/2026 - 06/2026",
+        "slug": "pos-reprint-control",
+        "title": "POS Reprint Control — App Odoo 19 gratuite",
+        "dateRange": "11/2026",
+        "tech": [
+          "Odoo 19",
+          "Python",
+          "OWL / JavaScript"
+        ],
+        "description": "App Odoo gratuite qui masque aux caissiers le bouton Imprimer le reçu des commandes payées. Seuls les administrateurs, et les utilisateurs que vous choisissez, peuvent réimprimer.",
+        "link": "https://apps.odoo.com/apps/modules/19.0/pos_reprint_control",
+        "linkLabel": "Voir sur Odoo Apps",
+        "role": "Développement & publication de module Odoo",
+        "challenge": "Dans un commerce, un reçu réimprimé est identique à l'original. Un duplicata peut être remis à un second client, servir à se faire rembourser deux fois ou à couvrir de l'argent qui n'est jamais arrivé en caisse.",
+        "solution": "Un module Odoo 19 léger qui fait de la réimpression d'un reçu payé un droit. Les caissiers ne voient plus Imprimer le reçu sur les commandes payées, les administrateurs le gardent automatiquement, et le contrôle se fait côté serveur : impossible de le contourner depuis la caisse. Publié gratuitement (LGPL-3) sur l'Odoo Apps Store.",
+        "features": [
+          "Bouton Imprimer le reçu masqué pour les commandes payées (écran Commandes)",
+          "Droit conservé automatiquement par les administrateurs",
+          "Groupe dédié « Reprint Paid POS Receipts » pour autoriser d'autres utilisateurs",
+          "Permission vérifiée côté serveur : aucun contournement depuis la caisse",
+          "Compatible connexion utilisateur et connexion employé (PIN ou badge)",
+          "Odoo 19 Community & Enterprise, gratuit sous licence LGPL-3"
+        ]
+      },
+      {
+        "slug": "sentinelia",
+        "title": "SentinelIA — Détecteur de manipulations IA",
+        "dateRange": "07/2026 - 09/2026",
         "tech": [
           "Next.js",
           "TailwindCSS",
-          "Prisma"
+          "Modèles IA/ML"
         ],
-        "description": "Conception et développement d'une plateforme e-commerce facilitant la commercialisation des produits cacaoyers entre producteurs, coopératives et acheteurs.",
-        "link": "https://amd-nu.vercel.app"
+        "description": "Conception et développement d’une plateforme web détectant les contenus manipulés par IA : analyse d’audios pour identifier les voix clonées ou synthétiques, et d’images et vidéos pour repérer les deepfakes et visages générés par IA, avec un verdict clair, un score de confiance et les zones suspectes.",
+        "link": "https://sentinelia.vercel.app/",
+        "role": "Conception & développement full-stack",
+        "challenge": "Les voix clonées et les deepfakes sont désormais faciles à produire et servent aux arnaques comme à la désinformation. Particuliers et organisations n'avaient aucun moyen simple de vérifier si un enregistrement, une photo ou une vidéo est authentique.",
+        "solution": "Une plateforme web avec deux modules d'analyse, audio et visuel. Chaque fichier est soumis à des modèles de détection IA et le résultat est rendu lisible : un verdict, un score de confiance et les zones qui semblent manipulées.",
+        "features": [
+          "Module voix : enregistrement dans le navigateur ou import MP3, WAV, OGG, WebM (jusqu'à 25 Mo)",
+          "Détection des voix clonées et synthétiques",
+          "Module visuel : glisser-déposer d'images (PNG, JPG, WebP) ou de vidéos (MP4, WebM) jusqu'à 50 Mo",
+          "Détection des deepfakes et des visages générés par IA",
+          "Verdict clair avec score de confiance et zones suspectes",
+          "Interface rapide et responsive"
+        ]
       },
       {
+        "slug": "auto-invoicing",
         "title": "Application de Facturation Automatique — Web & Desktop",
         "dateRange": "05/2026 - 07/2026",
         "tech": [
@@ -102,9 +139,44 @@
           "PostgreSQL"
         ],
         "description": "Solution de facturation multi-plateforme permettant la génération automatique de devis/factures, la gestion des clients et le suivi des paiements.",
-        "link": "https://www.sosdigital.shop"
+        "link": null,
+        "role": "Développement full-stack & desktop",
+        "challenge": "Un freelance établissait ses devis et factures à la main : un travail lent, répétitif et source d'erreurs, sans endroit unique pour suivre clients et paiements.",
+        "solution": "Une application de facturation multi-plateforme, utilisable dans le navigateur (Next.js) et comme application de bureau installable (Electron), avec une base PostgreSQL.",
+        "features": [
+          "Génération automatique de devis et factures",
+          "Gestion des clients",
+          "Suivi des paiements",
+          "Même application sur le web et sur ordinateur"
+        ],
+        "note": "Le site est temporairement hors ligne : son hébergement est en maintenance. Une démo est disponible sur demande."
       },
       {
+        "slug": "cocoa-ecommerce",
+        "title": "Application Web E-commerce pour la Commercialisation du Cacao",
+        "dateRange": "01/2026 - 06/2026",
+        "tech": [
+          "Next.js",
+          "TailwindCSS",
+          "Prisma"
+        ],
+        "description": "Conception et développement d'une plateforme e-commerce facilitant la commercialisation des produits cacaoyers entre producteurs, coopératives et acheteurs.",
+        "link": "https://amd-cocoa-sarl.vercel.app/",
+        "role": "Conception & développement full-stack",
+        "challenge": "Les producteurs et coopératives de cacao avaient besoin d'un canal en ligne direct et fiable pour présenter leurs produits aux acheteurs, ainsi que d'un moyen simple de gérer le catalogue, les commandes et les échanges clients.",
+        "solution": "Une plateforme e-commerce bilingue (FR/EN) avec une vitrine publique pour les acheteurs et un back-office d'administration dédié, développée avec Next.js, Prisma et Tailwind CSS.",
+        "features": [
+          "Vitrine bilingue (français / anglais)",
+          "Catalogue produits avec filtres par catégorie, recherche et tri",
+          "Panier et comptes clients",
+          "Tableau de bord admin : utilisateurs, commandes, revenus et produits",
+          "Gestion des produits, catégories et stocks",
+          "Messagerie clients et historique des requêtes du chatbot",
+          "Contact WhatsApp rapide et design entièrement responsive"
+        ]
+      },
+      {
+        "slug": "odoo-local-payments",
         "title": "Module Odoo de Paiement Local — MoMo, OM, Virement Bancaire",
         "dateRange": "10/2025 - 02/2026",
         "tech": [
@@ -112,22 +184,34 @@
           "MyCoolpay API"
         ],
         "description": "Module de paiement natif pour Odoo intégrant MTN Mobile Money, Orange Money et virement bancaire, avec intégration MyCoolpay pour transactions sécurisées et suivi en temps réel.",
-        "link": null
-      },
-      {
-        "title": "Site Web de Transit et Logistique",
-        "dateRange": "01/2026 - 03/2026",
-        "tech": [
-          "React.js",
-          "Node.js",
-          "MySQL",
-          "Next.js",
-          "TailwindCSS"
-        ],
-        "description": "Plateforme web de transit et logistique internationale : gestion des expéditions, présentation des services de transport (air, mer, route) et suivi des colis.",
-        "link": "https://transeurologistics.com"
+        "link": null,
+        "role": "Développement de module Odoo",
+        "challenge": "Odoo propose des moyens de paiement internationaux, mais au Cameroun les clients paient surtout par MTN Mobile Money, Orange Money ou virement : les commerçants locaux ne pouvaient pas encaisser nativement.",
+        "solution": "Un module de paiement Odoo natif qui ajoute MTN Mobile Money, Orange Money et le virement bancaire comme moyens de paiement, via l'API MyCoolpay.",
+        "features": [
+          "Paiements MTN Mobile Money et Orange Money",
+          "Option de paiement par virement bancaire",
+          "Intégration de l'API MyCoolpay pour des transactions sécurisées",
+          "Suivi des transactions en temps réel dans Odoo"
+        ]
       }
-    ]
+    ],
+    "readCaseStudy": "Voir l'étude de cas",
+    "caseStudy": "Étude de cas",
+    "challenge": "Le défi",
+    "solution": "Ce que j'ai réalisé",
+    "features": "Fonctionnalités clés",
+    "stack": "Technologies",
+    "role": "Mon rôle",
+    "period": "Période",
+    "liveSite": "Voir le site en ligne",
+    "similarProject": "Discuter d'un projet similaire",
+    "close": "Fermer l'étude de cas",
+    "prevImage": "Capture précédente",
+    "nextImage": "Capture suivante",
+    "showImage": "Afficher la capture {n}",
+    "confidential": "Projet client sous confidentialité. Captures d'écran et démo disponibles sur demande.",
+    "clientSays": "L'avis du client"
   },
   "testimonials": {
     "heading": "Avis",

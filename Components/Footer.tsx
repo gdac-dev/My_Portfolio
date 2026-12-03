@@ -32,8 +32,7 @@ const Footer = () => {
                 src="/images/logo.png"
                 alt="GDAC Tech Logo"
                 width={165}
-                height={50}
-                style={{ height: "auto" }}
+                height={65}
                 className="brand-logo object-contain"
               />
             </button>
