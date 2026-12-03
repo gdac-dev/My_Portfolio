@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef } from "react";
 
 interface ParallaxItemProps {
   children: React.ReactNode;
@@ -7,69 +7,68 @@ interface ParallaxItemProps {
   reverse?: boolean; // If true, move in the opposite direction
 }
 
+/**
+ * Moves its content slightly with the mouse (desktop only, off with reduced motion).
+ * The transform is written straight to the element once per animation frame, so mouse
+ * movement never re-renders React components.
+ */
 const ParallaxItem: React.FC<ParallaxItemProps> = ({
   children,
   speed = 12,
   className = "",
   reverse = false,
 }) => {
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const [isEligible, setIsEligible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const checkEligibility = () => {
-      const finePointer = window.matchMedia("(pointer: fine)").matches;
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      setIsEligible(finePointer && !prefersReducedMotion);
+    const el = ref.current;
+    if (!el) return;
+
+    const finePointer = window.matchMedia("(pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const direction = reverse ? -1 : 1;
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+
+    const apply = () => {
+      frame = 0;
+      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     };
 
-    checkEligibility();
-    window.addEventListener("resize", checkEligibility);
+    const onMove = (e: MouseEvent) => {
+      // Normalise the cursor position to [-0.5, 0.5]
+      x = (e.clientX / window.innerWidth - 0.5) * speed * direction;
+      y = (e.clientY / window.innerHeight - 0.5) * speed * direction;
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+
+    const setup = () => {
+      window.removeEventListener("mousemove", onMove);
+      if (finePointer.matches && !reducedMotion.matches) {
+        el.style.transition = "transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)";
+        el.style.willChange = "transform";
+        window.addEventListener("mousemove", onMove, { passive: true });
+      } else {
+        el.style.transform = "";
+        el.style.willChange = "";
+      }
+    };
+
+    setup();
+    finePointer.addEventListener("change", setup);
+    reducedMotion.addEventListener("change", setup);
 
     return () => {
-      window.removeEventListener("resize", checkEligibility);
+      window.removeEventListener("mousemove", onMove);
+      finePointer.removeEventListener("change", setup);
+      reducedMotion.removeEventListener("change", setup);
+      if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
-
-  useEffect(() => {
-    if (!isEligible) return;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const { clientX, clientY } = e;
-      const { innerWidth, innerHeight } = window;
-
-      // Normalize cursor coordinate to range [-0.5, 0.5]
-      const normX = clientX / innerWidth - 0.5;
-      const normY = clientY / innerHeight - 0.5;
-
-      const directionMultiplier = reverse ? -1 : 1;
-      setOffset({
-        x: normX * speed * directionMultiplier,
-        y: normY * speed * directionMultiplier,
-      });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, [isEligible, speed, reverse]);
-
-  if (!isEligible) {
-    return <div className={className}>{children}</div>;
-  }
+  }, [speed, reverse]);
 
   return (
-    <div
-      className={className}
-      style={{
-        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-        transition: "transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
-        willChange: "transform",
-      }}
-    >
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

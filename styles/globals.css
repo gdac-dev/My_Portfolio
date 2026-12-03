@@ -238,12 +238,33 @@ a, button, [role="button"], .cursor-pointer, input, textarea, select {
   border-color: #475569 !important;
 }
 
-.light .react-multiple-carousel__arrow {
-  background: rgba(0, 0, 0, 0.1) !important;
+/* Testimonial carousel arrows (react-icons instead of the library's icon font) */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 43px;
+  height: 43px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  transition: background 0.3s;
+}
+.carousel-arrow:hover { background: rgba(0, 0, 0, 0.8); }
+.carousel-arrow--left { left: calc(4% + 1px); }
+.carousel-arrow--right { right: calc(4% + 1px); }
+
+.light .carousel-arrow {
+  background: rgba(0, 0, 0, 0.1);
+  color: #0f172a;
 }
 
-.light .react-multiple-carousel__arrow:hover {
-  background: rgba(0, 0, 0, 0.2) !important;
+.light .carousel-arrow:hover {
+  background: rgba(0, 0, 0, 0.2);
 }
 
 /* ==========================================

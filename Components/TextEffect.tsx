@@ -14,15 +14,19 @@ const TextEffect = () => {
     });
   }
 
+  // The typed roles wrap to 1 or 2 lines depending on their length. Reserving the height of
+  // two lines (one on tablets, where every role fits on one line) keeps the hero from jumping
+  // each time a role is typed: that jump was the site's main layout-shift (CLS) problem.
   return (
-    <TypeAnimation
-      key={sequence.join(",")}
-      sequence={sequence}
-      speed={50}
-      className="text-[1.8rem] md:text-[2.5rem] lg:text-[3rem] font-bold uppercase"
-      style={{ color: "var(--accent-green)" }}
-      repeat={Infinity}
-    />
+    <div className="text-[1.8rem] md:text-[2.5rem] lg:text-[3rem] font-bold uppercase leading-[1.25] min-h-[2.5em] md:min-h-[1.25em] lg:min-h-[2.5em]">
+      <TypeAnimation
+        key={sequence.join(",")}
+        sequence={sequence}
+        speed={50}
+        style={{ color: "var(--accent-green)" }}
+        repeat={Infinity}
+      />
+    </div>
   );
 };
 

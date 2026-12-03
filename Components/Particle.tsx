@@ -23,7 +23,9 @@ const Particle = () => {
       options={{
         fullScreen: { enable: false },
         style: { position: "absolute", inset: "0", zIndex: "1" },
-        fpsLimit: 60,
+        fpsLimit: isSmall ? 30 : 60,
+        // Stop drawing once the hero is scrolled out of view.
+        pauseOnOutsideViewport: true,
         interactivity: {
           events: {
             onClick: { enable: true, mode: "push" },
@@ -51,7 +53,8 @@ const Particle = () => {
           shape: { type: "circle" },
           size: { value: { min: 2, max: 5 } },
         },
-        detectRetina: true,
+        // Retina (3x) canvases on phones cost a lot of CPU for a decorative effect.
+        detectRetina: !isSmall,
       }}
     />
   );

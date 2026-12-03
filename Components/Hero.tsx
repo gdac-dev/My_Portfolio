@@ -1,11 +1,14 @@
 import React from "react";
-import Particle from "./Particle";
+import dynamic from "next/dynamic";
 import TextEffect from "./TextEffect";
 import Image from "next/image";
 import { ArrowDownTrayIcon } from "@heroicons/react/20/solid";
 import { HiOutlineArrowDown } from "react-icons/hi";
 import { useLanguage } from "@/context/LanguageContext";
 import ParallaxItem from "./ParallaxItem";
+
+// Decorative particles load after the page, in their own chunk, so they never delay it.
+const Particle = dynamic(() => import("./Particle"), { ssr: false });
 
 // CV served from public/docs, in the visitor's language.
 const CV = {
@@ -88,6 +91,7 @@ const Hero = () => {
               className="relative w-full h-auto select-none"
               draggable={false}
               preload
+              fetchPriority="high"
             />
           </ParallaxItem>
         </div>
