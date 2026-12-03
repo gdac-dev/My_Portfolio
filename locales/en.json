@@ -139,20 +139,25 @@
         "tech": [
           "Next.js",
           "TailwindCSS",
-          "AI/ML models"
+          "Python",
+          "Hugging Face models",
+          "wav2vec2",
+          "OpenCV",
+          "Sightengine API"
         ],
         "description": "Web platform that detects AI-manipulated content: it analyses audio to spot cloned or synthetic voices, and images and videos to find deepfakes and AI-generated faces, with a clear verdict, a confidence score and the suspicious areas.",
         "link": "https://sentinelia.vercel.app/",
         "role": "Design & full-stack development",
         "challenge": "Cloned voices and deepfakes are now cheap to produce and are used for scams and disinformation. Ordinary people and organisations had no simple way to check whether a recording, a photo or a video is genuine.",
-        "solution": "A web platform with two analysis modules, audio and visual. Each file is sent to AI detection models and comes back as an easy-to-read result: a verdict, a confidence score and the areas that look manipulated.",
+        "solution": "A Next.js platform backed by a Python analysis service, with two modules. Images and video frames get a combined score: 70% from the Sightengine GenAI detector, which spots AI-generated content, and 30% from a Hugging Face deepfake-face model (dima806/deepfake_vs_real_image_detection) that runs locally on the face OpenCV finds. Voices are checked by two local Hugging Face models, a wav2vec2 deepfake-voice detector and Deepfake-audio-detection-V2. The image scoring was calibrated on the dima806/ai_vs_real_image_detection dataset, and every result comes back as a verdict, a confidence score and the suspicious areas.",
         "features": [
           "Voice module: record in the browser or upload MP3, WAV, OGG or WebM (up to 25 MB)",
-          "Detection of cloned and synthetic voices",
+          "Fake-voice detection with two local models: wav2vec2 deepfake-voice detector + Deepfake-audio-detection-V2",
           "Visual module: drag and drop images (PNG, JPG, WebP) or videos (MP4, WebM) up to 50 MB",
-          "Deepfake and AI-generated face detection",
-          "Clear verdict with a confidence score and the suspicious areas",
-          "Fast, responsive interface"
+          "Image and video-frame score: 70% Sightengine GenAI + 30% face-deepfake model (only when a face is found)",
+          "Face located with an OpenCV Haar cascade before the face model runs",
+          "Scoring calibrated on the Hugging Face ai_vs_real_image_detection dataset",
+          "Clear verdict with a confidence score and the suspicious areas"
         ]
       },
       {

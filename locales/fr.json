@@ -139,20 +139,25 @@
         "tech": [
           "Next.js",
           "TailwindCSS",
-          "Modèles IA/ML"
+          "Python",
+          "Modèles Hugging Face",
+          "wav2vec2",
+          "OpenCV",
+          "API Sightengine"
         ],
         "description": "Conception et développement d’une plateforme web détectant les contenus manipulés par IA : analyse d’audios pour identifier les voix clonées ou synthétiques, et d’images et vidéos pour repérer les deepfakes et visages générés par IA, avec un verdict clair, un score de confiance et les zones suspectes.",
         "link": "https://sentinelia.vercel.app/",
         "role": "Conception & développement full-stack",
         "challenge": "Les voix clonées et les deepfakes sont désormais faciles à produire et servent aux arnaques comme à la désinformation. Particuliers et organisations n'avaient aucun moyen simple de vérifier si un enregistrement, une photo ou une vidéo est authentique.",
-        "solution": "Une plateforme web avec deux modules d'analyse, audio et visuel. Chaque fichier est soumis à des modèles de détection IA et le résultat est rendu lisible : un verdict, un score de confiance et les zones qui semblent manipulées.",
+        "solution": "Une plateforme Next.js adossée à un service d'analyse en Python, avec deux modules. Les images et les images-clés des vidéos reçoivent un score combiné : 70 % provient du détecteur GenAI de Sightengine, qui repère les contenus générés par IA, et 30 % d'un modèle Hugging Face de détection de visages truqués (dima806/deepfake_vs_real_image_detection), exécuté en local sur le visage trouvé par OpenCV. Les voix sont vérifiées par deux modèles Hugging Face locaux : un détecteur de voix deepfake wav2vec2 et Deepfake-audio-detection-V2. Le calcul du score image a été calibré sur le jeu de données dima806/ai_vs_real_image_detection, et chaque résultat est rendu sous forme de verdict, de score de confiance et de zones suspectes.",
         "features": [
           "Module voix : enregistrement dans le navigateur ou import MP3, WAV, OGG, WebM (jusqu'à 25 Mo)",
-          "Détection des voix clonées et synthétiques",
+          "Détection des fausses voix avec deux modèles locaux : détecteur wav2vec2 + Deepfake-audio-detection-V2",
           "Module visuel : glisser-déposer d'images (PNG, JPG, WebP) ou de vidéos (MP4, WebM) jusqu'à 50 Mo",
-          "Détection des deepfakes et des visages générés par IA",
-          "Verdict clair avec score de confiance et zones suspectes",
-          "Interface rapide et responsive"
+          "Score image et vidéo : 70 % Sightengine GenAI + 30 % modèle de visages truqués (seulement si un visage est détecté)",
+          "Visage localisé par une cascade de Haar OpenCV avant l'analyse du modèle de visages",
+          "Score calibré sur le jeu de données Hugging Face ai_vs_real_image_detection",
+          "Verdict clair avec score de confiance et zones suspectes"
         ]
       },
       {
