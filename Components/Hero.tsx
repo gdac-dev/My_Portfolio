@@ -32,7 +32,11 @@ const Hero = () => {
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/60 z-[1]" />
 
-      <Particle />
+      {/* Absolute wrapper: while tsParticles starts, its canvas is briefly in the normal flow at a
+          default size; inside this box it can never push the hero content down (layout shift). */}
+      <div className="absolute inset-0 z-[1] overflow-hidden pointer-events-none [&>*]:pointer-events-auto" aria-hidden="true">
+        <Particle />
+      </div>
 
       <div className="w-[90%] lg:w-[80%] grid-cols-1 mx-auto grid lg:grid-cols-2 gap-[3rem] min-h-[100vh] items-center relative z-[2] pt-[14vh] pb-[4vh]">
         {/* Text content */}

@@ -35,6 +35,9 @@ export default function Document() {
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <meta name="author" content="Arsene Demenou" />
         <meta name="theme-color" content="#02050a" />
+        {/* The hero background is set in CSS, so the browser would only find it after the CSS loads.
+            Preloading it lets it download right away (it is often the largest element on screen). */}
+        <link rel="preload" as="image" href="/images/banner.jpg" fetchPriority="high" />
         <meta property="og:site_name" content="GDACTECH" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content={`${SITE_URL}/images/og-image.jpg`} />
