@@ -12,10 +12,14 @@ import Testimonial from "@/Components/Testimonial";
 import BacToTopButton from "@/Components/BacToTopButton";
 import WhatsAppButton from "@/Components/WhatsAppButton";
 import ClickEffect from "@/Components/ClickEffect";
+import dynamic from "next/dynamic";
 import React, { useCallback, useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import Head from "next/head";
+
+// Loaded in the browser only: keeps the chat code out of the first page load.
+const ChatAssistant = dynamic(() => import("@/Components/ChatAssistant"), { ssr: false });
 
 const HomePage = () => {
   const [nav, setNav] = useState(false);
@@ -92,6 +96,9 @@ const HomePage = () => {
 
         {/* WhatsApp Quick Contact */}
         <WhatsAppButton />
+
+        {/* "Ask about Arsene" AI assistant */}
+        <ChatAssistant />
 
         {/* Whirlwind Mouse Click Effect */}
         <ClickEffect />

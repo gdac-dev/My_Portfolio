@@ -237,7 +237,7 @@
     "send": "Send Message",
     "sending": "Sending...",
     "successTitle": "Message Sent!",
-    "successMessage": "Thank you for reaching out. I'll get back to you as soon as possible.",
+    "successMessage": "Thank you for reaching out. A confirmation has been sent to your email, and I'll get back to you as soon as possible.",
     "errorTitle": "Error",
     "errorMessage": "Something went wrong. Please try again later.",
     "validationRequired": "This field is required",
@@ -257,5 +257,23 @@
   },
   "whatsapp": {
     "message": "Hi Arsene, I saw your portfolio and I'd like to talk about a project / opportunity. Do you have a few minutes to chat?"
+  },
+  "assistant": {
+    "open": "Ask about Arsene",
+    "close": "Close the assistant",
+    "title": "Ask about Arsene",
+    "subtitle": "AI assistant · answers from this portfolio",
+    "greeting": "Hi! I'm Arsene's assistant. Ask me about his projects, skills, experience or how to work with him.",
+    "suggestions": [
+      "What Odoo modules has he built?",
+      "Which technologies does he use?",
+      "Is he available for a project?"
+    ],
+    "placeholder": "Ask a question…",
+    "send": "Send",
+    "reset": "New conversation",
+    "error": "Sorry, the assistant is unavailable right now. You can still reach Arsene through the contact form.",
+    "rateLimited": "You've asked a lot of questions in a short time. Please try again in a few minutes.",
+    "disclaimer": "AI answers can contain mistakes. For anything important, contact Arsene directly."
   }
 }

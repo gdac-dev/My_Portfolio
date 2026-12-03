@@ -19,7 +19,7 @@ function BacToTopButton() {
   return (
     <button
       onClick={scrollUp}
-      className={`fixed bottom-8 right-8 p-3 rounded-full z-[99999] transition-all duration-300 shadow-lg ${
+      className={`fixed bottom-24 right-7 p-3 rounded-full z-[99999] transition-all duration-300 shadow-lg ${
         visible
           ? "opacity-100 translate-y-0"
           : "opacity-0 translate-y-4 pointer-events-none"

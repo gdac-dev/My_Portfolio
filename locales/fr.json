@@ -237,7 +237,7 @@
     "send": "Envoyer le Message",
     "sending": "Envoi en cours...",
     "successTitle": "Message Envoyé !",
-    "successMessage": "Merci de m'avoir contacté. Je vous répondrai dans les plus brefs délais.",
+    "successMessage": "Merci de m'avoir contacté. Une confirmation vous a été envoyée par e-mail, et je vous répondrai dans les plus brefs délais.",
     "errorTitle": "Erreur",
     "errorMessage": "Une erreur est survenue. Veuillez réessayer plus tard.",
     "validationRequired": "Ce champ est requis",
@@ -257,5 +257,23 @@
   },
   "whatsapp": {
     "message": "Bonjour Arsène, j'ai vu votre portfolio et j'aimerais discuter d'un projet / d'une opportunité. Avez-vous quelques minutes pour en parler ?"
+  },
+  "assistant": {
+    "open": "Questions sur Arsene",
+    "close": "Fermer l'assistant",
+    "title": "Questions sur Arsene",
+    "subtitle": "Assistant IA · répond à partir de ce portfolio",
+    "greeting": "Bonjour ! Je suis l'assistant d'Arsene. Posez-moi vos questions sur ses projets, ses compétences, son expérience ou la façon de travailler avec lui.",
+    "suggestions": [
+      "Quels modules Odoo a-t-il développés ?",
+      "Quelles technologies utilise-t-il ?",
+      "Est-il disponible pour un projet ?"
+    ],
+    "placeholder": "Posez votre question…",
+    "send": "Envoyer",
+    "reset": "Nouvelle conversation",
+    "error": "Désolé, l'assistant est indisponible pour le moment. Vous pouvez toujours joindre Arsene via le formulaire de contact.",
+    "rateLimited": "Vous avez posé beaucoup de questions en peu de temps. Réessayez dans quelques minutes.",
+    "disclaimer": "Les réponses de l'IA peuvent contenir des erreurs. Pour toute question importante, contactez directement Arsene."
   }
 }

@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { ownerEmail, visitorEmail } from "@/lib/contactEmails";
 
 const RECIPIENT = "arsenedemenou@gmail.com";
 const LIMITS = { name: 100, email: 200, subject: 200, message: 5000 };
@@ -83,6 +84,7 @@ export default async function ContactAPI(req, res) {
     auth: { user: smtpUser, pass: smtpPass },
   });
 
+  const locale = body.locale === "en" ? "en" : "fr";
   const safe = {
     name: escapeHtml(name),
     email: escapeHtml(email),
@@ -90,6 +92,7 @@ export default async function ContactAPI(req, res) {
     message: escapeHtml(message).replace(/\n/g, "<br>"),
   };
 
+  // 1. The message itself, to Arsene. If this fails, the visitor sees an error.
   try {
     await transporter.sendMail({
       from: { name: "Portfolio Contact Form", address: smtpUser },
@@ -99,42 +102,30 @@ export default async function ContactAPI(req, res) {
         ? `Portfolio Contact: ${oneLine(subject)} — from ${oneLine(name)}`
         : `Portfolio Contact Form submission from ${oneLine(name)}`,
       text: `Name: ${name}\nEmail: ${email}\n${subject ? `Subject: ${subject}\n` : ""}\n${message}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-          <h2 style="color: #55e6a5; border-bottom: 2px solid #55e6a5; padding-bottom: 10px;">
-            New Contact Form Submission
-          </h2>
-          <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
-            <tr>
-              <td style="padding: 10px; font-weight: bold; color: #333; width: 100px;">Name:</td>
-              <td style="padding: 10px; color: #555;">${safe.name}</td>
-            </tr>
-            <tr style="background: #f9f9f9;">
-              <td style="padding: 10px; font-weight: bold; color: #333;">Email:</td>
-              <td style="padding: 10px; color: #555;">${safe.email}</td>
-            </tr>
-            ${subject ? `
-            <tr>
-              <td style="padding: 10px; font-weight: bold; color: #333;">Subject:</td>
-              <td style="padding: 10px; color: #555;">${safe.subject}</td>
-            </tr>` : ""}
-            <tr style="background: #f9f9f9;">
-              <td style="padding: 10px; font-weight: bold; color: #333; vertical-align: top;">Message:</td>
-              <td style="padding: 10px; color: #555; line-height: 1.6;">${safe.message}</td>
-            </tr>
-          </table>
-          <p style="margin-top: 20px; font-size: 12px; color: #999;">
-            Sent from your portfolio contact form at gdac.dev
-          </p>
-        </div>
-      `,
+      html: ownerEmail({ ...safe, locale }),
     });
-
-    return res.status(200).json({ message: "Email sent successfully" });
   } catch (error) {
     console.error("Email sending error:", error);
     return res.status(500).json({
       message: "Could not send the email. Please try again later.",
     });
   }
+
+  // 2. Confirmation to the visitor. The message already reached Arsene, so a failure here
+  //    (e.g. a mistyped address) is only logged.
+  try {
+    const confirmation = visitorEmail({ name: safe.name, plainName: oneLine(name), locale });
+    await transporter.sendMail({
+      from: { name: "Arsene Demenou", address: smtpUser },
+      to: { name: oneLine(name), address: email },
+      replyTo: RECIPIENT,
+      subject: confirmation.subject,
+      text: confirmation.text,
+      html: confirmation.html,
+    });
+  } catch (error) {
+    console.error("Confirmation email error:", error);
+  }
+
+  return res.status(200).json({ message: "Email sent successfully" });
 }
