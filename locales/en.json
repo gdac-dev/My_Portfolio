@@ -103,6 +103,20 @@
           "Permission checked on the server: no bypass from the till",
           "Works with normal login and employee login (PIN or badge)",
           "Odoo 19 Community & Enterprise, free under LGPL-3"
+        ],
+        "results": [
+          {
+            "value": "120",
+            "label": "installs on the Odoo Apps Store"
+          },
+          {
+            "value": "4",
+            "label": "tills protected at Kelvis Boulangerie"
+          },
+          {
+            "value": "10 → 0",
+            "label": "receipt disputes per month"
+          }
         ]
       },
       {
@@ -216,7 +230,8 @@
     "nextImage": "Next screenshot",
     "showImage": "Show screenshot {n}",
     "confidential": "Client project under NDA. Screenshots and a live demo are available on request.",
-    "clientSays": "What the client says"
+    "clientSays": "What the client says",
+    "results": "Results"
   },
   "testimonials": {
     "heading": "Client",

@@ -30,6 +30,8 @@ export interface ProjectItem {
   challenge: string;
   solution: string;
   features: string[];
+  /** Measured outcomes, shown as big figures, e.g. { value: "-90%", label: "duplicate receipts" }. Real numbers only. */
+  results?: { value: string; label: string }[];
 }
 
 interface Props {
@@ -210,6 +212,28 @@ const CaseStudyModal = ({ project, onClose }: Props) => {
                 </div>
               ))}
             </dl>
+
+            {project.results && project.results.length > 0 && (
+              <section className="mb-8" aria-label={t("projects.results") as string}>
+                <h3 className="text-[18px] font-bold font-heading mb-4">{t("projects.results")}</h3>
+                <ul
+                  className={`grid gap-3 ${
+                    project.results.length === 3 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2 md:grid-cols-4"
+                  }`}
+                >
+                  {project.results.map((r) => (
+                    <li key={r.label} className="glass-card px-4 py-4 text-center">
+                      <span className="block text-[26px] md:text-[30px] font-extrabold font-heading leading-none" style={{ color: "var(--accent-green)" }}>
+                        {r.value}
+                      </span>
+                      <span className="block mt-2 text-[13px] leading-snug" style={{ color: "var(--text-secondary)" }}>
+                        {r.label}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             <div className="grid md:grid-cols-2 gap-8 mb-8">
               <section>

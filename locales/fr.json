@@ -103,6 +103,20 @@
           "Permission vérifiée côté serveur : aucun contournement depuis la caisse",
           "Compatible connexion utilisateur et connexion employé (PIN ou badge)",
           "Odoo 19 Community & Enterprise, gratuit sous licence LGPL-3"
+        ],
+        "results": [
+          {
+            "value": "120",
+            "label": "installations sur l’Odoo Apps Store"
+          },
+          {
+            "value": "4",
+            "label": "caisses protégées à Kelvis Boulangerie"
+          },
+          {
+            "value": "10 → 0",
+            "label": "litiges sur les reçus par mois"
+          }
         ]
       },
       {
@@ -216,7 +230,8 @@
     "nextImage": "Capture suivante",
     "showImage": "Afficher la capture {n}",
     "confidential": "Projet client sous confidentialité. Captures d'écran et démo disponibles sur demande.",
-    "clientSays": "L'avis du client"
+    "clientSays": "L'avis du client",
+    "results": "Résultats"
   },
   "testimonials": {
     "heading": "Avis",
