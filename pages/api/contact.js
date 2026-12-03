@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { ownerEmail, visitorEmail } from "@/lib/contactEmails";
+import { ownerEmail, ownerSubject, visitorEmail } from "@/lib/contactEmails";
 
 const RECIPIENT = "arsenedemenou@gmail.com";
 const LIMITS = { name: 100, email: 200, subject: 200, message: 5000 };
@@ -98,10 +98,8 @@ export default async function ContactAPI(req, res) {
       from: { name: "Portfolio Contact Form", address: smtpUser },
       to: RECIPIENT,
       replyTo: { name: oneLine(name), address: email },
-      subject: subject
-        ? `Portfolio Contact: ${oneLine(subject)} — from ${oneLine(name)}`
-        : `Portfolio Contact Form submission from ${oneLine(name)}`,
-      text: `Name: ${name}\nEmail: ${email}\n${subject ? `Subject: ${subject}\n` : ""}\n${message}`,
+      subject: ownerSubject({ name: oneLine(name), subject: oneLine(subject), locale }),
+      text: `${name} <${email}>\n${subject ? `${subject}\n` : ""}\n${message}`,
       html: ownerEmail({ ...safe, locale }),
     });
   } catch (error) {

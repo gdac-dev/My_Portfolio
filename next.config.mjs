@@ -10,18 +10,23 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // French at "/", English at "/en". Visitors arriving at "/" with an English browser, or who
+  // picked English before (NEXT_LOCALE cookie), are sent to "/en".
+  i18n: {
+    locales: ["fr", "en"],
+    defaultLocale: "fr",
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },
   // gdac.dev is the only public domain: send the old Vercel address there permanently.
   async redirects() {
+    const oldHost = [{ type: "host", value: "gdac.vercel.app" }];
     return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "gdac.vercel.app" }],
-        destination: "https://gdac.dev/:path*",
-        permanent: true,
-      },
+      // English pages keep their /en prefix (raw path match, hence locale: false)...
+      { source: "/en/:path*", has: oldHost, locale: false, destination: "https://gdac.dev/en/:path*", permanent: true },
+      // ...everything else is French, served at the root of gdac.dev.
+      { source: "/:path*", has: oldHost, destination: "https://gdac.dev/:path*", permanent: true },
     ];
   },
   async headers() {

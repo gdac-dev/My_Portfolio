@@ -16,7 +16,7 @@ import dynamic from "next/dynamic";
 import React, { useCallback, useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import Head from "next/head";
+import SeoHead from "@/Components/SeoHead";
 
 // Loaded in the browser only: keeps the chat code out of the first page load.
 const ChatAssistant = dynamic(() => import("@/Components/ChatAssistant"), { ssr: false });
@@ -48,9 +48,7 @@ const HomePage = () => {
 
   return (
     <>
-      <Head>
-        <title>GDACTECH — Arsene Demenou | Fullstack Developer & Odoo Specialist</title>
-      </Head>
+      <SeoHead />
 
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="overflow-x-hidden">

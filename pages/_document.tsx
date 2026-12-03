@@ -1,15 +1,12 @@
 import { Html, Head, Main, NextScript } from "next/document";
 import { SITE_URL } from "@/data/site";
 
-const description =
-  "Arsene Demenou — Fullstack Web Developer & Odoo ERP Specialist based in Cameroon. React, Next.js, Node.js, PostgreSQL, Odoo.";
-
-// Runs before first paint so the saved theme/language is applied without a flash.
+// Runs before first paint so the saved theme is applied without a flash.
+// (The language comes from the URL: / is French, /en is English.)
 const bootScript = `(function(){try{
 var t=localStorage.getItem('portfolio-theme');
 if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}
 var r=document.documentElement;r.classList.remove('dark','light');r.classList.add(t);r.style.colorScheme=t;
-var l=localStorage.getItem('portfolio-lang');if(l==='en'||l==='fr'){r.lang=l;}
 }catch(e){}})();`;
 
 const personJsonLd = {
@@ -32,23 +29,17 @@ const personJsonLd = {
 
 export default function Document() {
   return (
-    <Html lang="fr" className="dark" suppressHydrationWarning>
+    <Html className="dark" suppressHydrationWarning>
+      {/* Title, description, canonical, hreflang and og:locale are per language: see Components/SeoHead.tsx */}
       <Head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <meta name="description" content={description} />
         <meta name="author" content="Arsene Demenou" />
         <meta name="theme-color" content="#02050a" />
-        <link rel="canonical" href={SITE_URL} />
         <meta property="og:site_name" content="GDACTECH" />
-        <meta property="og:title" content="GDACTECH — Arsene Demenou | Portfolio" />
-        <meta property="og:description" content="Fullstack Web Developer & Odoo ERP Specialist — Websites, E-commerce, Desktop & Mobile Apps" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={SITE_URL} />
         <meta property="og:image" content={`${SITE_URL}/images/og-image.jpg`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:locale:alternate" content="en_US" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:creator" content="@guekoue" />
         <meta name="twitter:image" content={`${SITE_URL}/images/og-image.jpg`} />
