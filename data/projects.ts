@@ -74,13 +74,69 @@ export const projectMedia: Record<string, ProjectMedia> = {
   "auto-invoicing": {
     accent: ["#1e3a8a", "#3b82f6"],
     icon: "invoice",
-    shots: [],
+    shots: [
+      {
+        src: "/images/projects/sos-dashboard.webp",
+        width: 1440,
+        height: 900,
+        caption: {
+          en: "Dashboard: monthly revenue, paid / pending / overdue invoices and top clients",
+          fr: "Tableau de bord : revenus du mois, factures payées / en attente / en retard et meilleurs clients",
+        },
+      },
+      {
+        src: "/images/projects/sos-invoices.webp",
+        width: 1440,
+        height: 900,
+        caption: {
+          en: "Invoice list with search, status filter and draft / paid / partial statuses",
+          fr: "Liste des factures avec recherche, filtre et statuts brouillon / payée / partielle",
+        },
+      },
+      {
+        src: "/images/projects/sos-invoice-editor.webp",
+        width: 1440,
+        height: 900,
+        caption: {
+          en: "Invoice editor with a real-time preview of the branded PDF, VAT and QR code",
+          fr: "Éditeur de facture avec aperçu en temps réel du PDF personnalisé, TVA et QR code",
+        },
+      },
+      {
+        src: "/images/projects/sos-chatbot.webp",
+        width: 1440,
+        height: 900,
+        caption: {
+          en: "Built-in AI assistant powered by Gemini 2.5 Flash, with quick actions",
+          fr: "Assistant IA intégré propulsé par Gemini 2.5 Flash, avec actions rapides",
+        },
+      },
+      {
+        src: "/images/projects/sos-login.webp",
+        width: 1440,
+        height: 900,
+        caption: {
+          en: "Bilingual (FR / EN) sign-in and sign-up",
+          fr: "Connexion et inscription bilingues (FR / EN)",
+        },
+      },
+    ],
     testimonial: "Joseph Ngoum",
   },
   "odoo-local-payments": {
     accent: ["#714b67", "#f59e0b"],
     icon: "payment",
-    shots: [],
+    shots: [
+      {
+        src: "/images/projects/mycoolpay-gateway.webp",
+        width: 1440,
+        height: 620,
+        caption: {
+          en: "MyCoolpay, the payment gateway the module connects Odoo to (Orange Money, MTN MoMo, cards)",
+          fr: "MyCoolpay, la passerelle de paiement à laquelle le module connecte Odoo (Orange Money, MTN MoMo, cartes)",
+        },
+      },
+    ],
   },
   sentinelia: {
     accent: ["#0a0e17", "#14b8a6"],

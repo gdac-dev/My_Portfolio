@@ -136,18 +136,23 @@
           "Next.js",
           "TailwindCSS",
           "Electron",
-          "PostgreSQL"
+          "PostgreSQL",
+          "Gemini 2.5 Flash"
         ],
         "description": "Solution de facturation multi-plateforme permettant la génération automatique de devis/factures, la gestion des clients et le suivi des paiements.",
         "link": null,
         "role": "Développement full-stack & desktop",
         "challenge": "Un freelance établissait ses devis et factures à la main : un travail lent, répétitif et source d'erreurs, sans endroit unique pour suivre clients et paiements.",
-        "solution": "Une application de facturation multi-plateforme, utilisable dans le navigateur (Next.js) et comme application de bureau installable (Electron), avec une base PostgreSQL.",
+        "solution": "Une application de facturation multi-plateforme, utilisable dans le navigateur (Next.js) et comme application de bureau installable (Electron), avec une base PostgreSQL. Un assistant conversationnel intégré, propulsé par l'API Gemini 2.5 Flash, guide les utilisateurs sur les factures, devis, clients et paiements.",
         "features": [
           "Génération automatique de devis et factures",
           "Gestion des clients",
           "Suivi des paiements",
-          "Même application sur le web et sur ordinateur"
+          "Même application sur le web et sur ordinateur",
+          "Assistant IA intégré (API Gemini 2.5 Flash) qui répond aux questions sur les factures, devis, clients et paiements",
+          "Aperçu des factures en temps réel avec export PDF personnalisé, TVA et QR code",
+          "Tableau de bord des revenus et rapports",
+          "Interface bilingue (français / anglais)"
         ],
         "note": "Le site est temporairement hors ligne : son hébergement est en maintenance. Une démo est disponible sur demande."
       },

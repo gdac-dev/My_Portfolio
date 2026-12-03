@@ -136,18 +136,23 @@
           "Next.js",
           "TailwindCSS",
           "Electron",
-          "PostgreSQL"
+          "PostgreSQL",
+          "Gemini 2.5 Flash"
         ],
         "description": "Cross-platform invoicing solution enabling automatic quote/invoice generation, client management and payment tracking.",
         "link": null,
         "role": "Full-stack & desktop development",
         "challenge": "A freelancer was producing quotes and invoices by hand: slow, repetitive and prone to errors, with no single place to follow clients and payments.",
-        "solution": "A cross-platform invoicing application that runs both in the browser (Next.js) and as an installable desktop app (Electron), backed by PostgreSQL.",
+        "solution": "A cross-platform invoicing application that runs both in the browser (Next.js) and as an installable desktop app (Electron), backed by PostgreSQL. A built-in chat assistant powered by the Gemini 2.5 Flash API helps users find their way around invoices, quotes, clients and payments.",
         "features": [
           "Automatic quote and invoice generation",
           "Client management",
           "Payment tracking",
-          "Same application on web and desktop"
+          "Same application on web and desktop",
+          "Built-in AI assistant (Gemini 2.5 Flash API) that answers questions about invoices, quotes, clients and payments",
+          "Real-time invoice preview with branded PDF export, VAT and QR code",
+          "Revenue dashboard and reports",
+          "Bilingual interface (French / English)"
         ],
         "note": "The live site is temporarily offline while its hosting is under maintenance. A demo is available on request."
       },
