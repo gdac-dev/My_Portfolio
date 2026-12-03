@@ -69,23 +69,30 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* Profile image with parallax */}
-        <div className="hidden lg:flex justify-center items-center">
-          <ParallaxItem speed={15} className="w-[450px] h-[450px] relative">
+        {/* Profile photo: background removed, no border, standing on a soft green glow.
+            Shown on every screen size: under the buttons on phone/tablet, beside the text on desktop. */}
+        <div className="flex justify-center items-end lg:items-center">
+          <ParallaxItem speed={10} className="relative w-[260px] sm:w-[330px] md:w-[380px] lg:w-[420px] xl:w-[460px]">
+            {/* Glow behind the body */}
             <div
-              className="absolute inset-0 rounded-full animate-pulse-glow"
-              style={{ background: "var(--accent-green)", opacity: 0.15 }}
+              aria-hidden="true"
+              className="absolute left-1/2 bottom-[6%] -translate-x-1/2 w-[88%] aspect-square rounded-full animate-pulse-glow blur-2xl"
+              style={{ background: "radial-gradient(circle, rgba(85,230,165,0.45) 0%, rgba(85,230,165,0.12) 55%, transparent 72%)" }}
             />
-            <div className="relative w-full h-full rounded-full overflow-hidden border-4" style={{ borderColor: "var(--accent-green)" }}>
-              <Image
-                src="/images/Arsene.jpg"
-                alt="Arsene Demenou — Fullstack Developer"
-                fill
-                sizes="450px"
-                className="object-cover"
-                preload
-              />
-            </div>
+            <Image
+              src="/images/Arsene-cutout.webp"
+              alt="Arsene Demenou — Fullstack Developer"
+              width={900}
+              height={1232}
+              sizes="(max-width: 640px) 260px, (max-width: 768px) 330px, (max-width: 1024px) 380px, (max-width: 1280px) 420px, 460px"
+              className="relative w-full h-auto select-none drop-shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+              style={{
+                WebkitMaskImage: "linear-gradient(to bottom, #000 78%, transparent 100%)",
+                maskImage: "linear-gradient(to bottom, #000 78%, transparent 100%)",
+              }}
+              draggable={false}
+              preload
+            />
           </ParallaxItem>
         </div>
       </div>
