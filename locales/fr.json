@@ -75,7 +75,18 @@
   },
   "skills": {
     "heading": "Compétences",
-    "headingHighlight": "Techniques"
+    "headingHighlight": "Techniques",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend & Bases de données",
+      "business": "ERP, CMS & Data",
+      "cloud": "Cloud & Outils"
+    },
+    "levels": {
+      "expert": "Expert",
+      "advanced": "Avancé",
+      "familiar": "Notions"
+    }
   },
   "projects": {
     "heading": "Pro",

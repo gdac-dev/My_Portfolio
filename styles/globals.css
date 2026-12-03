@@ -166,27 +166,6 @@ a, button, [role="button"], .cursor-pointer, input, textarea, select {
     box-shadow: 0 4px 15px rgba(85, 230, 165, 0.3);
   }
 
-  /* Skill bar animation */
-  .skill-bar {
-    height: 8px;
-    border-radius: 4px;
-    background: rgba(85, 230, 165, 0.15);
-    overflow: hidden;
-    position: relative;
-  }
-
-  .skill-bar-fill {
-    height: 100%;
-    border-radius: 4px;
-    background: linear-gradient(90deg, var(--accent-green), var(--accent-yellow));
-    width: 0%;
-    transition: width 1.5s ease-out;
-  }
-
-  .skill-bar-fill.animate {
-    width: var(--skill-level);
-  }
-
   /* Tech pill tags */
   .tech-pill {
     @apply px-3 py-1 text-[12px] font-medium rounded-full;

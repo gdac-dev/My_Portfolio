@@ -35,11 +35,14 @@ function knowledge(): string {
     .map((e) => `- ${e.dateRange}: ${e.title} at ${e.company}. ${e.description}`)
     .join("\n");
 
-  const bySkillCategory = new Map<string, string[]>();
-  for (const s of skills) {
-    bySkillCategory.set(s.category, [...(bySkillCategory.get(s.category) ?? []), s.name]);
-  }
-  const skillList = [...bySkillCategory].map(([cat, names]) => `- ${cat}: ${names.join(", ")}`).join("\n");
+  const groupNames = en.skills.groups as Record<string, string>;
+  const levelNames = en.skills.levels as Record<string, string>;
+  const skillList = Object.entries(groupNames)
+    .map(([group, label]) => {
+      const list = skills.filter((s) => s.group === group).map((s) => `${s.name} (${levelNames[s.level]})`);
+      return `- ${label}: ${list.join(", ")}`;
+    })
+    .join("\n");
 
   const services = en.services.items.map((s) => `- ${s.title}: ${s.description}`).join("\n");
   const reviews = testimonials.map((r) => `- ${r.name} (${r.role}): "${r.quote.en}"`).join("\n");

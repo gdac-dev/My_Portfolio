@@ -1,57 +1,47 @@
+// Technical skills, shown as logo tiles in 4 groups, each with a level.
+// Levels (from the former percentages): expert >= 85%, advanced 75-84%, familiar < 75%.
+
+export type SkillLevel = "expert" | "advanced" | "familiar";
+export type SkillGroup = "frontend" | "backend" | "business" | "cloud";
+
 export interface Skill {
   name: string;
-  category: string;
-  percentage: number;
+  group: SkillGroup;
+  level: SkillLevel;
 }
+
+export const skillGroups: SkillGroup[] = ["frontend", "backend", "business", "cloud"];
+export const skillLevels: SkillLevel[] = ["expert", "advanced", "familiar"];
 
 export const skills: Skill[] = [
   // Frontend
-  { name: 'HTML5', category: 'Frontend', percentage: 95 },
-  { name: 'CSS', category: 'Frontend', percentage: 90 },
-  { name: 'React.js', category: 'Frontend', percentage: 88 },
-  { name: 'TypeScript', category: 'Frontend', percentage: 82 },
-  { name: 'Tailwind CSS', category: 'Frontend', percentage: 85 },
-  { name: 'Next.js', category: 'Frontend', percentage: 87 },
+  { name: "HTML5", group: "frontend", level: "expert" },
+  { name: "CSS", group: "frontend", level: "expert" },
+  { name: "React", group: "frontend", level: "expert" },
+  { name: "Next.js", group: "frontend", level: "expert" },
+  { name: "Tailwind CSS", group: "frontend", level: "expert" },
+  { name: "TypeScript", group: "frontend", level: "advanced" },
 
-  // Backend
-  { name: 'Python', category: 'Backend', percentage: 80 },
-  { name: 'PHP', category: 'Backend', percentage: 75 },
-  { name: 'Django', category: 'Backend', percentage: 78 },
-  { name: 'Node.js', category: 'Backend', percentage: 82 },
-  { name: 'Laravel', category: 'Backend', percentage: 76 },
+  // Backend & databases
+  { name: "Node.js", group: "backend", level: "advanced" },
+  { name: "Python", group: "backend", level: "advanced" },
+  { name: "Django", group: "backend", level: "advanced" },
+  { name: "PHP", group: "backend", level: "advanced" },
+  { name: "Laravel", group: "backend", level: "advanced" },
+  { name: "PostgreSQL", group: "backend", level: "advanced" },
+  { name: "MySQL", group: "backend", level: "advanced" },
 
-  // Data Analysis
-  { name: 'Power BI', category: 'Data Analysis', percentage: 60 },
+  // ERP, CMS & data
+  { name: "Odoo", group: "business", level: "expert" },
+  { name: "WordPress", group: "business", level: "advanced" },
+  { name: "Power BI", group: "business", level: "familiar" },
 
-  // Databases
-  { name: 'PostgreSQL', category: 'Databases', percentage: 80 },
-  { name: 'MySQL', category: 'Databases', percentage: 78 },
-
-  // Cloud
-  { name: 'Google Cloud', category: 'Cloud', percentage: 55 },
-  { name: 'AWS', category: 'Cloud', percentage: 50 },
-  { name: 'DigitalOcean', category: 'Cloud', percentage: 60 },
-
-  // Tools
-  { name: 'Git', category: 'Tools', percentage: 88 },
-  { name: 'GitHub', category: 'Tools', percentage: 90 },
-  { name: 'JIRA', category: 'Tools', percentage: 70 },
-  { name: 'Docker', category: 'Tools', percentage: 65 },
-
-  // ERP
-  { name: 'Odoo', category: 'ERP', percentage: 85 },
-
-  // CMS
-  { name: 'WordPress', category: 'CMS', percentage: 80 },
-];
-
-export const skillCategories = [
-  'Frontend',
-  'Backend',
-  'Data Analysis',
-  'Databases',
-  'Cloud',
-  'Tools',
-  'ERP',
-  'CMS',
+  // Cloud & tools
+  { name: "Git", group: "cloud", level: "expert" },
+  { name: "GitHub", group: "cloud", level: "expert" },
+  { name: "Jira", group: "cloud", level: "familiar" },
+  { name: "Docker", group: "cloud", level: "familiar" },
+  { name: "DigitalOcean", group: "cloud", level: "familiar" },
+  { name: "Google Cloud", group: "cloud", level: "familiar" },
+  { name: "AWS", group: "cloud", level: "familiar" },
 ];

@@ -75,7 +75,18 @@
   },
   "skills": {
     "heading": "Technical",
-    "headingHighlight": "Skills"
+    "headingHighlight": "Skills",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend & Databases",
+      "business": "ERP, CMS & Data",
+      "cloud": "Cloud & Tools"
+    },
+    "levels": {
+      "expert": "Expert",
+      "advanced": "Advanced",
+      "familiar": "Familiar"
+    }
   },
   "projects": {
     "heading": "Pro",
