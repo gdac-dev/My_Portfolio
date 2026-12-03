@@ -55,7 +55,8 @@
         "dateRange": "2024 - Present",
         "title": "FullStack Web Developer",
         "company": "Striving for All",
-        "description": "Designed 5+ websites with WordPress, GoDaddy Builder and Next.js. Developed a point-of-sale management application that improved business performance by 30%. Trained 10+ team members on digital tools."
+        "description": "Designed 5+ websites with WordPress, GoDaddy Builder and Next.js. Developed a point-of-sale management application that improved business performance by 30%. Trained 10+ team members on digital tools.",
+        "url": "https://strivingforall.org/"
       },
       {
         "dateRange": "2023 - Present",
@@ -67,7 +68,8 @@
         "dateRange": "2022 - 2024",
         "title": "Web Developer & IT Consultant",
         "company": "JGME Consulting",
-        "description": "Built e-commerce applications with Python/Django and ERP modules with Laravel for bakeries, supermarkets and hospitals. Analyzed requirements for 6+ clients across various sectors."
+        "description": "Built e-commerce applications with Python/Django and ERP modules with Laravel for bakeries, supermarkets and hospitals. Analyzed requirements for 6+ clients across various sectors.",
+        "url": "https://www.jgmeconsulting.com/"
       }
     ]
   },

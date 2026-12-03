@@ -27,7 +27,7 @@ const Projects = () => {
             const shotCount = media?.shots.length ?? 0;
 
             return (
-              <div key={item.slug} data-aos="fade-up" data-aos-delay={index * 150}>
+              <div key={item.slug} data-aos="fade-up" data-aos-delay={Math.min(index, 3) * 60}>
                 <article className="glass-card overflow-hidden h-full flex flex-col group">
                   {/* Cover — opens the case study */}
                   <button

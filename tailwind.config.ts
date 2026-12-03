@@ -68,11 +68,11 @@ module.exports = {
         },
       },
       animation: {
-        'fade-in-up': 'fade-in-up 0.6s ease-out forwards',
+        'fade-in-up': 'fade-in-up 0.4s ease-out forwards',
         'fade-in': 'fade-in 0.5s ease-out forwards',
         'slide-in-left': 'slide-in-left 0.6s ease-out forwards',
         'slide-in-right': 'slide-in-right 0.6s ease-out forwards',
-        'skill-fill': 'skill-fill 1.5s ease-out forwards',
+        'skill-fill': 'skill-fill 0.8s ease-out forwards',
         'float': 'float 3s ease-in-out infinite',
         'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
       },

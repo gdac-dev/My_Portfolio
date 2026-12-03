@@ -55,7 +55,8 @@
         "dateRange": "2024 - Présent",
         "title": "Développeur Web FullStack",
         "company": "Striving for All",
-        "description": "Conception de 5+ sites web avec WordPress, GoDaddy Builder et Next.js. Développement d'une application de gestion de points de vente ayant amélioré les performances commerciales de 30%. Formation de plus de 10 collaborateurs."
+        "description": "Conception de 5+ sites web avec WordPress, GoDaddy Builder et Next.js. Développement d'une application de gestion de points de vente ayant amélioré les performances commerciales de 30%. Formation de plus de 10 collaborateurs.",
+        "url": "https://strivingforall.org/"
       },
       {
         "dateRange": "2023 - Présent",
@@ -67,7 +68,8 @@
         "dateRange": "2022 - 2024",
         "title": "Développeur Web & Consultant IT",
         "company": "JGME Consulting",
-        "description": "Développement d'applications e-commerce avec Python/Django et modules ERP avec Laravel pour boulangeries, supermarchés et hôpitaux. Analyse des besoins auprès de 6+ clients de secteurs variés."
+        "description": "Développement d'applications e-commerce avec Python/Django et modules ERP avec Laravel pour boulangeries, supermarchés et hôpitaux. Analyse des besoins auprès de 6+ clients de secteurs variés.",
+        "url": "https://www.jgmeconsulting.com/"
       }
     ]
   },

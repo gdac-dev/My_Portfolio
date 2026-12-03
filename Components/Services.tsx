@@ -34,7 +34,7 @@ const Services = () => {
             <div
               key={index}
               data-aos="fade-up"
-              data-aos-delay={index * 200}
+              data-aos-delay={index * 60}
             >
               <div
                 className="glass-card p-[2.5rem] h-full flex flex-col items-center text-center group cursor-default"

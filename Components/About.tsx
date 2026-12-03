@@ -12,7 +12,7 @@ const About = () => {
       id="about"
       className="section-secondary pb-[4rem] pt-[6rem] md:pt-[8rem]"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 w-[90%] lg:w-[80%] mx-auto gap-[3rem] items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-2 w-[90%] lg:w-[80%] mx-auto gap-[3rem] lg:gap-[4rem] items-center">
         {/* Text content */}
         <div data-aos="fade-right">
           <h2
@@ -30,9 +30,9 @@ const About = () => {
             <span className="text-yellow-400">{t("about.headingHighlight")}</span>
           </h3>
 
-          <div className="mb-[2rem] flex items-start md:space-x-6">
+          <div className="mb-[2rem] flex items-start xl:space-x-6">
             <span
-              className="w-[80px] hidden md:block h-[4px] rounded-full mt-3 flex-shrink-0"
+              className="w-[60px] hidden xl:block h-[4px] rounded-full mt-3 flex-shrink-0"
               style={{ background: "var(--accent-green)" }}
             />
             <p
@@ -44,12 +44,12 @@ const About = () => {
           </div>
 
           {/* Social Links + CTA */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
             <a
               href="https://www.linkedin.com/in/arsene-demenou/"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary"
+              className="btn-primary whitespace-nowrap"
             >
               <span>{t("about.viewProfile")}</span>
             </a>
@@ -91,7 +91,7 @@ const About = () => {
         {/* Image with parallax layers */}
         <div
           data-aos="fade-left"
-          className="w-full max-w-[320px] sm:max-w-[450px] mx-auto md:mx-0 mt-[2rem] lg:mt-0 aspect-[4/5] lg:h-[500px] relative"
+          className="w-[calc(100%-1.5rem)] max-w-[320px] sm:max-w-[420px] mx-auto lg:mr-0 mt-[2rem] lg:mt-[1.5rem] aspect-[4/5] relative -left-3 lg:-left-6"
         >
           <ParallaxItem speed={8} className="relative z-[11] w-[100%] h-[100%] rounded-2xl overflow-hidden shadow-2xl">
             <Image

@@ -1,6 +1,6 @@
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { HiBriefcase } from "react-icons/hi2";
+import { HiBriefcase, HiArrowTopRightOnSquare } from "react-icons/hi2";
 
 const Skills = () => {
   const { t } = useLanguage();
@@ -9,6 +9,7 @@ const Skills = () => {
     title: string;
     company: string;
     description: string;
+    url?: string;
   }>;
 
   return (
@@ -30,7 +31,7 @@ const Skills = () => {
             <div
               key={index}
               data-aos={index % 2 === 0 ? "fade-right" : "fade-left"}
-              data-aos-delay={index * 200}
+              data-aos-delay={index * 60}
               className={`flex flex-col md:flex-row items-start mb-[3rem] relative ${
                 index % 2 === 0
                   ? "md:flex-row"
@@ -79,7 +80,19 @@ const Skills = () => {
                   className="text-[14px] font-semibold mb-3 uppercase tracking-wider"
                   style={{ color: "var(--accent-yellow)" }}
                 >
-                  {item.company}
+                  {item.url ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline"
+                    >
+                      {item.company}
+                      <HiArrowTopRightOnSquare className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    item.company
+                  )}
                 </p>
 
                 <p
