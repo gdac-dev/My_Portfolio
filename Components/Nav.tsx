@@ -59,7 +59,7 @@ const Nav = ({ openNav }: Props) => {
             src="/images/logo.png"
             alt="GDAC Tech Logo"
             width={185}
-            height={73}
+            height={74}
             priority
             className="brand-logo object-contain"
           />
