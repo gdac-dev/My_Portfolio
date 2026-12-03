@@ -52,11 +52,18 @@ const CaseStudyModal = ({ project, onClose }: Props) => {
   // Open/close the native dialog in sync with the selected project; lock page scroll while open.
   // Keyed on the slug so a language switch updates the text without resetting the gallery.
   const slug = project?.slug;
+
+  // A different project starts its gallery at the first screenshot.
+  const [gallerySlug, setGallerySlug] = useState(slug);
+  if (slug !== gallerySlug) {
+    setGallerySlug(slug);
+    setIndex(0);
+  }
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (slug) {
-      setIndex(0);
       if (!dialog.open) dialog.showModal();
       closeRef.current?.focus();
       const prev = document.body.style.overflow;
@@ -121,7 +128,7 @@ const CaseStudyModal = ({ project, onClose }: Props) => {
                 fill
                 sizes="(max-width: 1100px) 94vw, 1100px"
                 className="object-contain animate-fade-in"
-                priority
+                fetchPriority="high"
               />
             ) : (
               <ProjectCover media={media} title={project.title} tech={project.tech} sizes="1100px" />

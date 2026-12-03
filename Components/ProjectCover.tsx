@@ -16,11 +16,10 @@ interface Props {
   title: string;
   tech: string[];
   sizes: string;
-  priority?: boolean;
 }
 
 /** Card / modal cover: the first screenshot, or a branded gradient cover when there are none. */
-const ProjectCover = ({ media, title, tech, sizes, priority }: Props) => {
+const ProjectCover = ({ media, title, tech, sizes }: Props) => {
   const first = media.shots[0];
 
   if (first) {
@@ -30,7 +29,6 @@ const ProjectCover = ({ media, title, tech, sizes, priority }: Props) => {
         alt={title}
         fill
         sizes={sizes}
-        priority={priority}
         className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
       />
     );

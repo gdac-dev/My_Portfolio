@@ -1,18 +1,14 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
 import Particles from "react-tsparticles";
 import type { Engine } from "tsparticles-engine";
 import { loadSlim } from "tsparticles-slim";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 const Particle = () => {
-  const [enabled, setEnabled] = useState(false);
-  const [isSmall, setIsSmall] = useState(false);
-
-  // Skip the animation entirely for users who prefer reduced motion,
+  // Skip the animation entirely for users who prefer reduced motion (and on the server),
   // and draw fewer particles on small screens to save battery/CPU.
-  useEffect(() => {
-    setEnabled(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    setIsSmall(window.matchMedia("(max-width: 768px)").matches);
-  }, []);
+  const enabled = !useMediaQuery("(prefers-reduced-motion: reduce)", true);
+  const isSmall = useMediaQuery("(max-width: 768px)");
 
   const particlesInit = useCallback(async (engine: Engine) => {
     await loadSlim(engine);

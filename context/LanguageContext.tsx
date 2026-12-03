@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useCallback, useSyncExternalStore } from 'react';
 import en from '@/locales/en.json';
 import fr from '@/locales/fr.json';
 
@@ -20,27 +20,43 @@ const LanguageContext = createContext<LanguageContextType>({
 
 export const useLanguage = () => useContext(LanguageContext);
 
-export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
-  const [locale, setLocaleState] = useState<Locale>('fr');
+// The saved language lives in localStorage (French by default, also on the server).
+// React subscribes to it as an external store so the first browser render stays in sync.
+const LANG_EVENT = 'portfolio-lang-change';
+let memoryLocale: Locale = 'fr'; // fallback when storage is blocked
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('portfolio-lang');
-      if (saved === 'en' || saved === 'fr') setLocaleState(saved);
-    } catch {}
-  }, []);
+const subscribe = (onChange: () => void) => {
+  window.addEventListener(LANG_EVENT, onChange);
+  window.addEventListener('storage', onChange); // other tabs
+  return () => {
+    window.removeEventListener(LANG_EVENT, onChange);
+    window.removeEventListener('storage', onChange);
+  };
+};
+const getSnapshot = (): Locale => {
+  try {
+    const saved = localStorage.getItem('portfolio-lang');
+    if (saved === 'en' || saved === 'fr') return saved;
+  } catch {}
+  return memoryLocale;
+};
+const getServerSnapshot = (): Locale => 'fr';
+
+export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
+  const locale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   // Keep <html lang> in sync for screen readers, translation tools and SEO.
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  const setLocale = (newLocale: Locale) => {
-    setLocaleState(newLocale);
+  const setLocale = useCallback((newLocale: Locale) => {
+    memoryLocale = newLocale;
     try {
       localStorage.setItem('portfolio-lang', newLocale);
     } catch {}
-  };
+    window.dispatchEvent(new Event(LANG_EVENT));
+  }, []);
 
   const t = useCallback(
     (key: string): any => {
