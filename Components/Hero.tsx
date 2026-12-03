@@ -83,13 +83,9 @@ const Hero = () => {
               src="/images/Arsene-cutout.webp"
               alt="Arsene Demenou — Fullstack Developer"
               width={900}
-              height={1232}
+              height={1266}
               sizes="(max-width: 640px) 260px, (max-width: 768px) 330px, (max-width: 1024px) 380px, (max-width: 1280px) 420px, 460px"
-              className="relative w-full h-auto select-none drop-shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
-              style={{
-                WebkitMaskImage: "linear-gradient(to bottom, #000 78%, transparent 100%)",
-                maskImage: "linear-gradient(to bottom, #000 78%, transparent 100%)",
-              }}
+              className="relative w-full h-auto select-none"
               draggable={false}
               preload
             />
