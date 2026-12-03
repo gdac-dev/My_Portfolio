@@ -13,6 +13,17 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // gdac.dev is the only public domain: send the old Vercel address there permanently.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "gdac.vercel.app" }],
+        destination: "https://gdac.dev/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

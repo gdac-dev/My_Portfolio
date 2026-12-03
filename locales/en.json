@@ -82,6 +82,82 @@
     "privateProject": "Private / Client",
     "items": [
       {
+        "slug": "pos-reprint-control",
+        "title": "POS Reprint Control — Free Odoo 19 App",
+        "dateRange": "11/2026",
+        "tech": [
+          "Odoo 19",
+          "Python",
+          "OWL / JavaScript"
+        ],
+        "description": "Free Odoo app that hides the Print Receipt button of paid orders from cashiers. Only administrators, and the users you choose, can reprint.",
+        "link": "https://apps.odoo.com/apps/modules/19.0/pos_reprint_control",
+        "linkLabel": "View on Odoo Apps",
+        "role": "Odoo module development & publishing",
+        "challenge": "In a busy shop, a reprinted receipt looks exactly like the original. A duplicate can be handed to a second customer, used to claim a refund twice, or used to cover cash that never reached the drawer.",
+        "solution": "A lightweight Odoo 19 module that makes reprinting a paid receipt a permission. Cashiers no longer see Print Receipt on paid orders, administrators keep it automatically, and the check runs on the server so it can't be bypassed from the till. Published for free (LGPL-3) on the Odoo Apps Store.",
+        "features": [
+          "Print Receipt hidden for paid orders on the Orders screen",
+          "Administrators keep the right automatically",
+          "Dedicated group “Reprint Paid POS Receipts” to allow other users",
+          "Permission checked on the server: no bypass from the till",
+          "Works with normal login and employee login (PIN or badge)",
+          "Odoo 19 Community & Enterprise, free under LGPL-3"
+        ]
+      },
+      {
+        "slug": "sentinelia",
+        "title": "SentinelIA — AI Manipulation Detector",
+        "dateRange": "07/2026 - 09/2026",
+        "tech": [
+          "Next.js",
+          "TailwindCSS",
+          "AI/ML models"
+        ],
+        "description": "Web platform that detects AI-manipulated content: it analyses audio to spot cloned or synthetic voices, and images and videos to find deepfakes and AI-generated faces, with a clear verdict, a confidence score and the suspicious areas.",
+        "link": "https://sentinelia.vercel.app/",
+        "role": "Design & full-stack development",
+        "challenge": "Cloned voices and deepfakes are now cheap to produce and are used for scams and disinformation. Ordinary people and organisations had no simple way to check whether a recording, a photo or a video is genuine.",
+        "solution": "A web platform with two analysis modules, audio and visual. Each file is sent to AI detection models and comes back as an easy-to-read result: a verdict, a confidence score and the areas that look manipulated.",
+        "features": [
+          "Voice module: record in the browser or upload MP3, WAV, OGG or WebM (up to 25 MB)",
+          "Detection of cloned and synthetic voices",
+          "Visual module: drag and drop images (PNG, JPG, WebP) or videos (MP4, WebM) up to 50 MB",
+          "Deepfake and AI-generated face detection",
+          "Clear verdict with a confidence score and the suspicious areas",
+          "Fast, responsive interface"
+        ]
+      },
+      {
+        "slug": "auto-invoicing",
+        "title": "Auto-Invoicing App — Web & Desktop",
+        "dateRange": "05/2026 - 07/2026",
+        "tech": [
+          "Next.js",
+          "TailwindCSS",
+          "Electron",
+          "PostgreSQL",
+          "Gemini 2.5 Flash"
+        ],
+        "description": "Cross-platform invoicing solution enabling automatic quote/invoice generation, client management and payment tracking.",
+        "link": null,
+        "role": "Full-stack & desktop development",
+        "challenge": "A freelancer was producing quotes and invoices by hand: slow, repetitive and prone to errors, with no single place to follow clients and payments.",
+        "solution": "A cross-platform invoicing application that runs both in the browser (Next.js) and as an installable desktop app (Electron), backed by PostgreSQL. A built-in chat assistant powered by the Gemini 2.5 Flash API helps users find their way around invoices, quotes, clients and payments.",
+        "features": [
+          "Automatic quote and invoice generation",
+          "Client management",
+          "Payment tracking",
+          "Same application on web and desktop",
+          "Built-in AI assistant (Gemini 2.5 Flash API) that answers questions about invoices, quotes, clients and payments",
+          "Real-time invoice preview with branded PDF export, VAT and QR code",
+          "Revenue dashboard and reports",
+          "Bilingual interface (French / English)"
+        ],
+        "note": "The live site is temporarily offline while its hosting is under maintenance. A demo is available on request."
+      },
+      {
+        "slug": "cocoa-ecommerce",
         "title": "E-commerce Platform for Cocoa Trade",
         "dateRange": "01/2026 - 06/2026",
         "tech": [
@@ -90,21 +166,22 @@
           "Prisma"
         ],
         "description": "Design and development of an e-commerce platform facilitating cocoa product trade between producers, cooperatives and buyers.",
-        "link": "https://amd-nu.vercel.app"
+        "link": "https://amd-cocoa-sarl.vercel.app/",
+        "role": "Design & full-stack development",
+        "challenge": "Cocoa producers and cooperatives needed a direct, trustworthy online channel to present their products to buyers, and a simple way to manage the catalogue, orders and customer conversations behind it.",
+        "solution": "A bilingual (FR/EN) e-commerce platform with a public storefront for buyers and a dedicated admin back-office for the team, built with Next.js, Prisma and Tailwind CSS.",
+        "features": [
+          "Bilingual storefront (French / English)",
+          "Product catalogue with category filters, search and sorting",
+          "Shopping cart and customer accounts",
+          "Admin dashboard with users, orders, revenue and product KPIs",
+          "Product, category and stock management",
+          "Customer message inbox and chatbot query logs",
+          "WhatsApp quick contact and fully responsive design"
+        ]
       },
       {
-        "title": "Auto-Invoicing App — Web & Desktop",
-        "dateRange": "05/2026 - 07/2026",
-        "tech": [
-          "Next.js",
-          "TailwindCSS",
-          "Electron",
-          "PostgreSQL"
-        ],
-        "description": "Cross-platform invoicing solution enabling automatic quote/invoice generation, client management and payment tracking.",
-        "link": "https://www.sosdigital.shop"
-      },
-      {
+        "slug": "odoo-local-payments",
         "title": "Odoo Local Payment Module — MoMo, OM, Bank Transfer",
         "dateRange": "10/2025 - 02/2026",
         "tech": [
@@ -112,22 +189,34 @@
           "MyCoolpay API"
         ],
         "description": "Native Odoo payment module integrating MTN Mobile Money, Orange Money and bank transfer, with MyCoolpay integration for secure real-time transactions.",
-        "link": null
-      },
-      {
-        "title": "Transit & Logistics Website",
-        "dateRange": "01/2026 - 03/2026",
-        "tech": [
-          "React.js",
-          "Node.js",
-          "MySQL",
-          "Next.js",
-          "TailwindCSS"
-        ],
-        "description": "International transit and logistics web platform: shipment management, transport service showcase (air, sea, road) and parcel tracking.",
-        "link": "https://transeurologistics.com"
+        "link": null,
+        "role": "Odoo module development",
+        "challenge": "Odoo ships with international payment providers, but customers in Cameroon mostly pay with MTN Mobile Money, Orange Money or bank transfer, so local merchants could not take payments natively.",
+        "solution": "A native Odoo payment module that adds MTN Mobile Money, Orange Money and bank transfer as payment methods, connected through the MyCoolpay API.",
+        "features": [
+          "MTN Mobile Money and Orange Money payments",
+          "Bank transfer payment option",
+          "MyCoolpay API integration for secure transactions",
+          "Real-time transaction tracking inside Odoo"
+        ]
       }
-    ]
+    ],
+    "readCaseStudy": "Read case study",
+    "caseStudy": "Case study",
+    "challenge": "The challenge",
+    "solution": "What I built",
+    "features": "Key features",
+    "stack": "Tech stack",
+    "role": "My role",
+    "period": "Period",
+    "liveSite": "Visit live site",
+    "similarProject": "Discuss a similar project",
+    "close": "Close case study",
+    "prevImage": "Previous screenshot",
+    "nextImage": "Next screenshot",
+    "showImage": "Show screenshot {n}",
+    "confidential": "Client project under NDA. Screenshots and a live demo are available on request.",
+    "clientSays": "What the client says"
   },
   "testimonials": {
     "heading": "Client",

@@ -7,8 +7,14 @@ import { HiOutlineArrowDown } from "react-icons/hi";
 import { useLanguage } from "@/context/LanguageContext";
 import ParallaxItem from "./ParallaxItem";
 
+// CV served from public/docs, in the visitor's language.
+const CV = {
+  fr: { href: "/docs/CV_Demenou_Ing_FullStack.pdf", file: "Arsene_Demenou_CV_FR.pdf" },
+  en: { href: "/docs/CV_Demenou_FullStack_Ing.pdf", file: "Arsene_Demenou_CV_EN.pdf" },
+} as const;
+
 const Hero = () => {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   const scrollToProjects = () => {
     const el = document.getElementById("projects");
@@ -43,9 +49,8 @@ const Hero = () => {
 
           <div className="mt-[2.5rem] flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <a
-              href="https://drive.google.com/file/d/1rmMuR1jzxELz-qySxOz3ERC97AqWVNEm/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={CV[locale].href}
+              download={CV[locale].file}
               className="btn-primary"
             >
               <span>{t("hero.downloadCv")}</span>
@@ -78,7 +83,7 @@ const Hero = () => {
                 fill
                 sizes="450px"
                 className="object-cover"
-                priority
+                preload
               />
             </div>
           </ParallaxItem>

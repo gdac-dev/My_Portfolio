@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useCallback, useContext, useSyncExternalStore } from 'react';
 
 type Theme = 'dark' | 'light';
 
@@ -14,29 +14,32 @@ const ThemeContext = createContext<ThemeContextType>({
 
 export const useTheme = () => useContext(ThemeContext);
 
+// The class on <html> is the source of truth: the boot script in _document sets it
+// before paint, and toggleTheme updates it. React subscribes to it as an external store.
+const THEME_EVENT = 'portfolio-theme-change';
+
+const subscribe = (onChange: () => void) => {
+  window.addEventListener(THEME_EVENT, onChange);
+  return () => window.removeEventListener(THEME_EVENT, onChange);
+};
+const getSnapshot = (): Theme =>
+  document.documentElement.classList.contains('light') ? 'light' : 'dark';
+const getServerSnapshot = (): Theme => 'dark';
+
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
-  const [theme, setTheme] = useState<Theme>('dark');
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  // The boot script in _document has already applied the right class before paint;
-  // read it back so React state matches.
-  useEffect(() => {
-    setTheme(document.documentElement.classList.contains('light') ? 'light' : 'dark');
-  }, []);
-
-  useEffect(() => {
+  const toggleTheme = useCallback(() => {
+    const next: Theme = getSnapshot() === 'dark' ? 'light' : 'dark';
     const root = document.documentElement;
     root.classList.remove('dark', 'light');
-    root.classList.add(theme);
-    root.style.colorScheme = theme;
-  }, [theme]);
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(newTheme);
+    root.classList.add(next);
+    root.style.colorScheme = next;
     try {
-      localStorage.setItem('portfolio-theme', newTheme);
+      localStorage.setItem('portfolio-theme', next);
     } catch {}
-  };
+    window.dispatchEvent(new Event(THEME_EVENT));
+  }, []);
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

@@ -124,7 +124,7 @@ export default async function ContactAPI(req, res) {
             </tr>
           </table>
           <p style="margin-top: 20px; font-size: 12px; color: #999;">
-            Sent from your portfolio contact form at gdac.vercel.app
+            Sent from your portfolio contact form at gdac.dev
           </p>
         </div>
       `,

@@ -364,3 +364,24 @@ a, button, [role="button"], .cursor-pointer, input, textarea, select {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================
+   Project case-study dialog
+   ========================================== */
+.case-study-dialog::backdrop {
+  background: rgba(2, 5, 10, 0.75);
+  backdrop-filter: blur(6px);
+}
+.case-study-dialog[open] {
+  animation: case-study-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes case-study-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

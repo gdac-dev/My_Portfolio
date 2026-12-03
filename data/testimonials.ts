@@ -34,8 +34,8 @@ export const testimonials: Testimonial[] = [
     name: 'Elvis Kamgang',
     role: 'CEO - Kelvis Boulangerie',
     quote: {
-      en: 'Working with Arsene on our Odoo integration and customization was an excellent experience. He carefully understood our business needs and delivered a reliable, user-friendly solution tailored to our operations. His professionalism, attention to detail, and responsiveness made the entire process smooth and efficient. I highly recommend his Odoo services!',
-      fr: "Travailler avec Arsene pour l’intégration et la personnalisation de notre solution Odoo a été une excellente expérience. Il a parfaitement compris les besoins de notre entreprise et a livré une solution fiable, intuitive et adaptée à nos opérations. Son professionnalisme, son souci du détail et sa réactivité ont rendu tout le processus fluide et efficace. Je recommande vivement ses services Odoo !",
+      en: "At our bakery, reprinted receipts were a real worry: a duplicate looks exactly like the original, and anyone at the till could print one. Arsene understood the problem immediately and built POS Reprint Control for our Odoo point of sale. Our cashiers can no longer reprint paid orders, only managers can. It was installed in minutes, the team adapted right away, and we now have real peace of mind at the till. Clear, responsive and attentive to our needs: I highly recommend him.",
+      fr: "À la boulangerie, les reçus réimprimés étaient un vrai souci : un duplicata est identique à l'original, et n'importe qui à la caisse pouvait en imprimer un. Arsene a tout de suite compris le problème et a développé POS Reprint Control pour notre point de vente Odoo. Nos caissiers ne peuvent plus réimprimer les commandes payées, seuls les responsables le peuvent. Installé en quelques minutes, adopté tout de suite par l'équipe : nous sommes enfin sereins à la caisse. Clair, réactif et à l'écoute de nos besoins : je le recommande vivement.",
     },
     avatar: '/images/kelvis.png',
     rating: 5,
